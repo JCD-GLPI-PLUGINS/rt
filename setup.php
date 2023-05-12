@@ -10,7 +10,7 @@ define("PLUGIN_RT_MAX_GLPI", "10.0.9");
 if (!isset($_SESSION['alert_displayedRT']) && isset($_SESSION['glpiID']) && $_SESSION['glpiactiveprofile']['name'] == 'Super-Admin'){
    $_SESSION['alert_displayedRT'] = true;
    //token GitHub et identification du répertoire
-   $token = 'ghp_JETON_RETIRE';
+   $token = 'github_pat_JETON_RETIRE';
    $owner = 'LRYDark';
    $repo = 'rt';
 
