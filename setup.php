@@ -3,7 +3,7 @@ define('PLUGIN_RT_VERSION', '1.6.4'); // version du plugin
 $_SESSION['PLUGIN_RT_VERSION'] = PLUGIN_RT_VERSION;
 
 // Minimal GLPI version,
-define("PLUGIN_RT_MIN_GLPI", "10.0.3");
+define("PLUGIN_RT_MIN_GLPI", "11.0.0");
 // Maximum GLPI version,
 define("PLUGIN_RT_MAX_GLPI", "11.2.0");
 
@@ -51,7 +51,7 @@ function plugin_version_rt() { // fonction version du plugin (verification et af
       'name'           => _n('Route Time', 'Route Time', 2, 'rt'),
       'version'        => PLUGIN_RT_VERSION,
       'author'         => 'REINERT Joris',
-      'homepage'       => 'https://www.jcd-groupe.fr',
+      'homepage'       => 'https://lrydark.github.io/rt/',
       'requirements'   => [
          'glpi' => [
             'min' => PLUGIN_RT_MIN_GLPI,

@@ -30,7 +30,17 @@ if (!Session::getLoginUserID()) {
     exit;
 }
 
-if (!Session::haveRight('ticket', UPDATE)) {
+// Création d'un compte : POST seulement (une adresse GET se déclenche d'un simple lien).
+if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
+    http_response_code(405);
+    echo json_encode([
+        'success' => [],
+        'errors'  => ["Méthode non autorisée"]
+    ], JSON_UNESCAPED_UNICODE);
+    exit;
+}
+
+if (!Session::haveRight('ticket', UPDATE) || !Session::haveRight('plugin_rt_add', CREATE)) {
     http_response_code(403);
     echo json_encode([
         'success' => [],
@@ -40,12 +50,12 @@ if (!Session::haveRight('ticket', UPDATE)) {
 }
 
 // Champs requis
-$lastname = trim((string)($_GET['lastname'] ?? ''));
-$firstname = trim((string)($_GET['firstname'] ?? ''));
-$mail = trim((string)($_GET['mail'] ?? ''));
-$phone = trim((string)($_GET['phone'] ?? ''));
-$entity_id = (int)($_GET['entity_id'] ?? 0);
-$mailto = (($_GET['mailto'] ?? 'false') === 'true') ? 'true' : 'false';
+$lastname = trim((string)($_POST['lastname'] ?? ''));
+$firstname = trim((string)($_POST['firstname'] ?? ''));
+$mail = trim((string)($_POST['mail'] ?? ''));
+$phone = trim((string)($_POST['phone'] ?? ''));
+$entity_id = (int)($_POST['entity_id'] ?? 0);
+$mailto = (($_POST['mailto'] ?? 'false') === 'true') ? 'true' : 'false';
 
 if ($entity_id > 0 && !Session::haveAccessToEntity($entity_id)) {
     http_response_code(403);
