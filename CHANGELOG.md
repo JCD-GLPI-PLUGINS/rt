@@ -2,6 +2,23 @@
 
 ## 1.7.1 — 2026-11-02
 
+### Republication du 08/11/2026 (même numéro de version)
+
+Copier les fichiers suffit : aucune modification de base.
+
+- **Sécurité, création d'un demandeur** : la fenêtre « Ajout d'un demandeur » appelait `front/traitement.php` en
+  GET, paramètres dans l'adresse : un simple lien suffisait à créer un compte et à envoyer ses identifiants. L'appel
+  passe en POST (GLPI ajoute son contrôle d'origine), la page refuse toute autre méthode, et elle exige désormais le
+  droit « Ajout de demandeur » en plus du droit de modifier les tickets.
+- **Fenêtre « Ajout d'un demandeur »** : la case d'envoi des identifiants porte un libellé (« Envoyer
+  l'identifiant et le mot de passe par mail ») ; elle était seule à côté de « Courriels ».
+- **Libellés** : « Couleur du texte du chronomètre », « récapitulatif », « entités », « Nombre total de tâches »,
+  « Balises prises en charge »,
+  « Clé API OpenRouteService (itinéraires) ».
+- Le lien du plugin (Configuration → Plugins) mène à sa documentation.
+- **Documentation** : https://lrydark.github.io/rt/ (guides utilisateur, administrateur et développeur).
+- CI : les règles ci-dessus sont vérifiées sur un vrai GLPI (`.github/ci/test_regles.php`).
+
 **Après la mise à jour : cliquer « Mettre à jour » dans Configuration → Plugins.**
 
 - Mails texte sans pièce jointe envoyés par la file d'attente de GLPI : plus d'avertissement « Undefined array

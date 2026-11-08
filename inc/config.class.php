@@ -72,7 +72,7 @@ class PluginRtConfig extends CommonDBTM
       }
 
       echo "<tr class='tab_bg_1'>";
-         echo "<td>" . __("Couleur du text du chronomètre", "rt") . "</td><td>";
+         echo "<td>" . __("Couleur du texte du chronomètre", "rt") . "</td><td>";
             echo '<input type="color" name="showColorTimer" value="'.$config->showColorTimer().'">';
          echo "</td>";
       echo "</tr>";
@@ -102,7 +102,7 @@ class PluginRtConfig extends CommonDBTM
       }
 
       echo "<tr class='tab_bg_1'>";
-         echo "<td>" . __("Affichage du recapitulatif des durées dans le ticket.", "rt") . "</td><td>";
+         echo "<td>" . __("Affichage du récapitulatif des durées dans le ticket.", "rt") . "</td><td>";
             Dropdown::showYesNo('showtime', $config->showTime(), -1);
          echo "</td>";
       echo "</tr>";
@@ -114,7 +114,7 @@ class PluginRtConfig extends CommonDBTM
       echo "</tr>";
 
       echo "<tr class='tab_bg_1'>";
-         echo "<td>" . __("Token ORS Maps.", "rt") . "</td><td>";
+         echo "<td>" . __("Clé API OpenRouteService (itinéraires).", "rt") . "</td><td>";
             echo Html::input('ORS_API_KEY', ['value' => $config->ORS_API_KEY(), 'size' => 120]);// bouton configuration du bas de page line 1
          echo "</td>";
       echo "</tr>";
@@ -147,7 +147,7 @@ class PluginRtConfig extends CommonDBTM
       echo "</td></tr>";
 
       // balises prise en charge
-         echo "<tr class='tab_bg_1'><td> <b>Balises prisent en charge :</b>  </td></tr>";
+         echo "<tr class='tab_bg_1'><td> <b>Balises prises en charge :</b>  </td></tr>";
          echo "<tr class='tab_bg_1'><td> ##id.user## </td><td> Information d'identification de l'utilisateur : prénom.nom </td></tr>";
          echo "<tr class='tab_bg_1'><td> ##user.password## </td><td> Information du mot de passe de l'utilisateur </td></tr>";
          echo "<tr class='tab_bg_1'><td> ##user.lastname## </td><td> Informations sur le nom de famille </td></tr>";

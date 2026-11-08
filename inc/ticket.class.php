@@ -316,7 +316,7 @@ class PluginRtTicket extends CommonDBTM {
          $out .= '<th scope="col">Total minute(s)</th>';
          $out .= '<th scope="col">Total heure(s)</th>';
          $out .= '<th scope="col">Tâche(s) avec temps de trajet</th>';
-         $out .= '<th scope="col">Nombres total de tâches</th>';
+         $out .= '<th scope="col">Nombre total de tâches</th>';
          $out .= '</tr>';
          $out .= '</thead>';
          $out .= '<tbody>';
@@ -719,7 +719,7 @@ class PluginRtTicket extends CommonDBTM {
                                        echo "<td>";
                                           $config = new PluginRtConfig();
                                           if ($config->fields['mail'] == 1){
-                                             echo "<label for='email'>Courriels</label>&nbsp<input type='checkbox' id='mailto' name='mailto' value='false' onchange='chState(this)'><br>";
+                                             echo "<label for='email'>Courriels</label> <label class='ms-2 fw-normal'><input type='checkbox' id='mailto' name='mailto' value='false' onchange='chState(this)'> Envoyer l'identifiant et le mot de passe par mail</label><br>";
                                           }else{
                                              echo "<label for='email'>Courriels</label><input type='checkbox' id='mailto' name='mailto' value='false' style='visibility: hidden;' disabled><br>";
                                           }  
@@ -770,13 +770,18 @@ class PluginRtTicket extends CommonDBTM {
                         var entity_id = document.getElementById(id_element_select).value;
 
                         $.ajax({ 
-                           type: "GET",
-                           url: url + "/front/traitement.php?lastname=" + encodeURIComponent(lastname) +
-                                 "&firstname=" + encodeURIComponent(firstname) +
-                                 "&mail=" + encodeURIComponent(mail) +
-                                 "&phone=" + encodeURIComponent(phone) +
-                                 "&entity_id=" + encodeURIComponent(entity_id) +
-                                 "&mailto=" + encodeURIComponent(checkbox.value),
+                           // POST : la création d'un compte ne passe plus par une adresse qu'un lien piégé
+                           // suffirait à appeler (GLPI 11 ajoute lui-même le jeton CSRF aux appels jQuery).
+                           type: "POST",
+                           url: url + "/front/traitement.php",
+                           data: {
+                              lastname: lastname,
+                              firstname: firstname,
+                              mail: mail,
+                              phone: phone,
+                              entity_id: entity_id,
+                              mailto: checkbox.value
+                           },
                            success: function(response) {
                               $('#AddUser').modal('hide');
 
@@ -1088,7 +1093,7 @@ class PluginRtTicket extends CommonDBTM {
                                        echo "<td>";
                                           $config = new PluginRtConfig();
                                           if ($config->fields['mail'] == 1){
-                                             echo "<label for='email'>Courriels</label>&nbsp<input type='checkbox' id='mailto' name='mailto' value='false' onchange='chState(this)'><br>";
+                                             echo "<label for='email'>Courriels</label> <label class='ms-2 fw-normal'><input type='checkbox' id='mailto' name='mailto' value='false' onchange='chState(this)'> Envoyer l'identifiant et le mot de passe par mail</label><br>";
                                           }else{
                                              echo "<label for='email'>Courriels</label><input type='checkbox' id='mailto' name='mailto' value='false' style='visibility: hidden;' disabled><br>";
                                           }
@@ -1139,13 +1144,18 @@ class PluginRtTicket extends CommonDBTM {
                         var entity_id = document.getElementById(id_element_select).value;
 
                         $.ajax({ 
-                           type: "GET",
-                           url: url + "/front/traitement.php?lastname=" + encodeURIComponent(lastname) +
-                                 "&firstname=" + encodeURIComponent(firstname) +
-                                 "&mail=" + encodeURIComponent(mail) +
-                                 "&phone=" + encodeURIComponent(phone) +
-                                 "&entity_id=" + encodeURIComponent(entity_id) +
-                                 "&mailto=" + encodeURIComponent(checkbox.value),
+                           // POST : la création d'un compte ne passe plus par une adresse qu'un lien piégé
+                           // suffirait à appeler (GLPI 11 ajoute lui-même le jeton CSRF aux appels jQuery).
+                           type: "POST",
+                           url: url + "/front/traitement.php",
+                           data: {
+                              lastname: lastname,
+                              firstname: firstname,
+                              mail: mail,
+                              phone: phone,
+                              entity_id: entity_id,
+                              mailto: checkbox.value
+                           },
                            success: function(response) {
                               $('#AddUser').modal('hide');
 

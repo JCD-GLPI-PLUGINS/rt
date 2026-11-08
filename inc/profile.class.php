@@ -60,7 +60,7 @@ class PluginRtProfile extends Profile {
          'field'    => 'plugin_rt_rt',
          ],
          ['itemtype' => 'PluginRtConfig',
-         'label'    => __('Affichage des infos sur les entitées', 'rt'),
+         'label'    => __('Affichage des infos sur les entités', 'rt'),
          'field'    => 'plugin_rt_affichage',
          'rights'   => [READ    => __('Read')]
          ],

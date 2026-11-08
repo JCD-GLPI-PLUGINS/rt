@@ -50,7 +50,7 @@ function plugin_version_rt() { // fonction version du plugin (verification et af
       'name'           => _n('Route Time', 'Route Time', 2, 'rt'),
       'version'        => PLUGIN_RT_VERSION,
       'author'         => 'REINERT Joris',
-      'homepage'       => 'https://www.jcd-groupe.fr',
+      'homepage'       => 'https://lrydark.github.io/rt/',
       'requirements'   => [
          'glpi' => [
             'min' => PLUGIN_RT_MIN_GLPI,
