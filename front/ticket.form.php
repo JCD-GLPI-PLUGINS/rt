@@ -23,4 +23,4 @@ if ($PluginRtTicket->add($input)) {
     Html::back();
 }
 
-Html::displayErrorAndDie("lost");
+throw new \Glpi\Exception\Http\BadRequestHttpException("lost");
