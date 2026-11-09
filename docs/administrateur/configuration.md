@@ -59,3 +59,10 @@ manquante* et ne calcule rien.
 *Info entité* et l'itinéraire lisent la fiche de l'entité du ticket (**Administration → Entités**) : son
 **commentaire** (affiché comme description) et son **adresse**, **code postal**, **ville** et **pays**. Une entité
 sans adresse n'a pas d'itinéraire.
+
+## Le point de départ par défaut
+
+L'itinéraire part de la **position de l'appareil** quand le navigateur la donne. Sinon, il part de l'adresse de
+l'**entité racine** : **Administration → Entités → Entité racine → Adresse** (adresse, code postal, ville, pays).
+Renseignez-y l'adresse de votre agence. Si vous saisissez aussi sa **latitude** et sa **longitude**, elles sont
+utilisées telles quelles ; sinon l'adresse est géocodée par OpenRouteService, comme celle du client.

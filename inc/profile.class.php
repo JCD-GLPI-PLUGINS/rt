@@ -186,6 +186,14 @@ class PluginRtProfile extends Profile {
       }
    }
 
+   /**
+    * Désinstallation : les droits du plugin sont retirés de tous les profils, et de la session en cours.
+    */
+   static function uninstall(Migration $migration) {
+      self::removeRightsFromDB();
+      self::removeRightsFromSession();
+   }
+
    static function removeRightsFromDB() {
       $plugprof = new ProfileRight();
       foreach (self::getAllRights(true) as $right) {

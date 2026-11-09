@@ -2,7 +2,7 @@
 /**
  * plugins/gestion/front/ors_modal.inc.php
  * - Modal Leaflet + OpenRouteService (ORS)
- * - Géolocalisation : utilise la position courante si dispo, sinon adresse par défaut
+ * - Géolocalisation : utilise la position courante si dispo, sinon l'adresse de l'entité racine
  * - Boutons Google Maps / Waze / Plans (Apple)
  * - Backdrop non-static, règles CSS scopées
  */
@@ -16,10 +16,33 @@ if (!defined('PLUGIN_GESTION_ORS_MODAL')) {
    // Si vide, ORS_API_KEY côté JS sera "null"
    // echo 'ORS_API_KEY : '.$ORS_API_KEY;
 
-   // Valeurs par défaut (surcharge possibles avant include)
-   $ORIGIN_LABEL = isset($ORIGIN_LABEL) ? $ORIGIN_LABEL : '193 rue du Général Metman, 57070 Metz, France';
-   $ORIGIN_LAT   = isset($ORIGIN_LAT)   ? $ORIGIN_LAT   : 49.11450;
-   $ORIGIN_LON   = isset($ORIGIN_LON)   ? $ORIGIN_LON   : 6.21600;
+   /*
+    * Départ par défaut (surcharge possible avant include) : l'adresse de l'entité racine,
+    * Administration > Entités > Entité racine > Adresse. Avec ses coordonnées (latitude,
+    * longitude) si elles sont saisies ; sinon l'adresse est géocodée comme la destination.
+    * Rien n'est écrit en dur : sans adresse ni localisation de l'appareil, le modal le dit.
+    */
+   if (!isset($ORIGIN_LABEL)) {
+      $ORIGIN_LABEL = '';
+      $ORIGIN_LAT   = null;
+      $ORIGIN_LON   = null;
+      $rt_root = new Entity();
+      if ($rt_root->getFromDB(0)) {
+         $f = $rt_root->fields;
+         $rt_parts = [
+            trim((string)($f['address'] ?? '')),
+            trim(trim((string)($f['postcode'] ?? '')) . ' ' . trim((string)($f['town'] ?? ''))),
+            trim((string)($f['country'] ?? '')),
+         ];
+         $ORIGIN_LABEL = trim(preg_replace('/\s+/u', ' ', implode(', ', array_filter($rt_parts, 'strlen'))));
+         if (is_numeric($f['latitude'] ?? null) && is_numeric($f['longitude'] ?? null)) {
+            $ORIGIN_LAT = (float)$f['latitude'];
+            $ORIGIN_LON = (float)$f['longitude'];
+         }
+      }
+   }
+   $ORIGIN_LAT = isset($ORIGIN_LAT) && is_numeric($ORIGIN_LAT) ? (float)$ORIGIN_LAT : null;
+   $ORIGIN_LON = isset($ORIGIN_LON) && is_numeric($ORIGIN_LON) ? (float)$ORIGIN_LON : null;
 ?>
 <!-- Modal ORS -->
 <div class="modal fade" id="orsModal" tabindex="-1"
@@ -54,7 +77,7 @@ if (!defined('PLUGIN_GESTION_ORS_MODAL')) {
             <div class="card p-3 info-panel">
               <div class="mb-2">
                 <strong>Départ :</strong><br>
-                <span id="originLabel"><?= htmlspecialchars($ORIGIN_LABEL, ENT_QUOTES, 'UTF-8') ?></span>
+                <span id="originLabel"><?= htmlspecialchars($ORIGIN_LABEL !== '' ? $ORIGIN_LABEL : 'Adresse de l’entité racine non renseignée', ENT_QUOTES, 'UTF-8') ?></span>
                 <small id="originStatus" class="text-muted ms-2"></small>
               </div>
               <div class="mb-2"><strong>Arrivée :</strong><br><span id="destLabel"></span></div>
@@ -372,6 +395,12 @@ if (!defined('PLUGIN_GESTION_ORS_MODAL')) {
     }
     showSpinner();
     try{
+      // Départ par défaut sans coordonnées (adresse de l'entité racine) : géocodé comme la destination.
+      if (!originIsGeo && (ORIGIN.lat === null || ORIGIN.lon === null)) {
+        if (!ORIGIN.label) throw new Error('origin-missing');
+        const o = await geocodeORS(ORIGIN.label);
+        ORIGIN = { lat: o.lat, lon: o.lon, label: ORIGIN.label };
+      }
       const dest = await geocodeORS(destText);
       initMap([ORIGIN.lat, ORIGIN.lon]);
 
@@ -399,7 +428,9 @@ if (!defined('PLUGIN_GESTION_ORS_MODAL')) {
       console.error(err);
       document.getElementById('ors-distance').textContent = 'Erreur';
       document.getElementById('ors-duration').textContent = '—';
-      setError('Impossible de calculer l’itinéraire. Vérifiez les paramètres et réessayez.');
+      setError(err && err.message === 'origin-missing'
+        ? 'Point de départ inconnu : la localisation de l’appareil est indisponible et l’entité racine n’a pas d’adresse (Administration › Entités › Entité racine › Adresse).'
+        : 'Impossible de calculer l’itinéraire. Vérifiez les paramètres et réessayez.');
     }finally{
       hideSpinner();
     }
@@ -430,7 +461,7 @@ if (!defined('PLUGIN_GESTION_ORS_MODAL')) {
     document.getElementById('ors-duration').textContent      = '—';
     document.getElementById('ors-profile').value             = 'driving-car';
     document.getElementById('ors-profile-label').textContent = 'Voiture';
-    document.getElementById('originLabel').textContent       = ORIGIN_DEFAULT.label;
+    document.getElementById('originLabel').textContent       = ORIGIN_DEFAULT.label || 'Adresse de l’entité racine non renseignée';
     document.getElementById('originStatus').textContent      = '';
     showPanel(false);
     document.getElementById('orsModalLabel').textContent     = destText ? ('Itinéraire vers ' + destText) : 'Itinéraire';

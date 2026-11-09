@@ -23,8 +23,9 @@ journée, d'une adresse d'entité incomplète, ou d'un pare-feu qui bloque `api.
 ## L'itinéraire ne part pas de la position du technicien
 
 Le navigateur n'a pas fourni la position : refus de l'utilisateur, appareil sans localisation, ou page servie hors
-HTTPS (les navigateurs ne donnent la position qu'en HTTPS). La fenêtre part alors de l'adresse par défaut, fixée dans
-le plugin (`front/maps.form.php`).
+HTTPS (les navigateurs ne donnent la position qu'en HTTPS). La fenêtre part alors de l'**adresse de l'entité
+racine** (voir [Configuration](configuration.md)). Si celle-ci n'est pas renseignée, la fenêtre affiche *Point de
+départ inconnu*.
 
 ## Le champ Temps de trajet n'apparaît pas dans les tâches
 

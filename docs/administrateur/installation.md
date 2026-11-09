@@ -42,6 +42,5 @@ configuration à zéro à chaque mise à jour ; vérifiez-la une fois après êt
 
 ## Désinstaller
 
-**Configuration → Plugins → Désinstaller** supprime les tables du plugin : réglages et temps de trajet saisis. Le
-gabarit **RT Ajout Demandeur** et les lignes de droits du plugin restent dans GLPI, sans effet ; supprimez le gabarit à
-la main dans **Configuration → Notifications → Gabarits de notification** si vous n'en voulez plus.
+**Configuration → Plugins → Désinstaller** supprime tout ce que le plugin a créé : ses tables (réglages et temps de
+trajet saisis), ses droits dans tous les profils, et le gabarit **RT Ajout Demandeur** avec ses traductions.
