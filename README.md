@@ -1,14 +1,14 @@
 # Temps de trajet (RT)
 
-[![Documentation](https://img.shields.io/badge/documentation-en%20ligne-1f6feb?style=for-the-badge)](https://lrydark.github.io/rt/) ![GLPI](https://img.shields.io/badge/GLPI-10%20%7C%2011%20%7C%2012-0e8a16) ![Licence](https://img.shields.io/badge/licence-GPL%20v3-6e7781)
+[![Documentation](https://img.shields.io/badge/documentation-en%20ligne-1f6feb?style=for-the-badge)](https://glpi-jcd.github.io/rt/) ![GLPI](https://img.shields.io/badge/GLPI-10%20%7C%2011%20%7C%2012-0e8a16) ![Licence](https://img.shields.io/badge/licence-GPL%20v3-6e7781)
 
-> 📖 **Documentation complète : [lrydark.github.io/rt](https://lrydark.github.io/rt/)**
+> 📖 **Documentation complète : [glpi-jcd.github.io/rt](https://glpi-jcd.github.io/rt/)**
 >
 > Guide utilisateur pas à pas, guide administrateur et documentation développeur, avec des captures.
 
 RT (*Route Time*) est un plugin pour GLPI qui ajoute au ticket ce qui entoure une intervention sur place : le **temps de trajet** de chaque tâche, les **coordonnées du client** avec son **itinéraire**, le **récapitulatif** du temps passé, un **chronomètre**, et un bouton pour **créer un demandeur** sans quitter le ticket.
 
-![L'onglet Temps de trajet d'un ticket](https://lrydark.github.io/rt/images/onglet.png)
+![L'onglet Temps de trajet d'un ticket](https://glpi-jcd.github.io/rt/images/onglet.png)
 
 ## Ce que fait le plugin
 
@@ -23,9 +23,9 @@ RT (*Route Time*) est un plugin pour GLPI qui ajoute au ticket ce qui entoure un
 
 | GLPI | Branche | Version du plugin | Téléchargement |
 |---|---|---|---|
-| 12.0.x | [`GLPI_12`](https://github.com/LRYDark/rt/tree/GLPI_12) | 1.7.1 | pas encore publiée |
-| 11.0 à 11.2 | [`GLPI_11`](https://github.com/LRYDark/rt/tree/GLPI_11) | 1.6.4 | [rt-GLPI_11-1.6.4](https://github.com/LRYDark/rt/releases/tag/rt-GLPI_11-1.6.4) |
-| 10.0 à 10.2 | [`GLPI_10`](https://github.com/LRYDark/rt/tree/GLPI_10) | 1.5.5 (figée) | [rt-1.5.5](https://github.com/LRYDark/rt/releases/tag/rt-1.5.5) |
+| 12.0.x | [`GLPI_12`](https://github.com/GLPI-JCD/rt/tree/GLPI_12) | 1.7.1 | pas encore publiée |
+| 11.0 à 11.2 | [`GLPI_11`](https://github.com/GLPI-JCD/rt/tree/GLPI_11) | 1.6.4 | [rt-GLPI_11-1.6.4](https://github.com/GLPI-JCD/rt/releases/tag/rt-GLPI_11-1.6.4) |
+| 10.0 à 10.2 | [`GLPI_10`](https://github.com/GLPI-JCD/rt/tree/GLPI_10) | 1.5.5 (figée) | [rt-1.5.5](https://github.com/GLPI-JCD/rt/releases/tag/rt-1.5.5) |
 
 Prenez la version qui correspond à votre GLPI : une version prévue pour une série de GLPI ne s'installe pas sur une autre.
 La version pour GLPI 10 est figée : elle ne reçoit plus de correctifs. Seules les versions pour GLPI 11 et GLPI 12 évoluent.
@@ -41,13 +41,13 @@ La version pour GLPI 10 est figée : elle ne reçoit plus de correctifs. Seules 
 2. Décompressez-la dans le dossier `plugins` de GLPI : le dossier doit s'appeler `rt`.
 3. Dans GLPI, ouvrez **Configuration > Plugins**, cliquez sur **Installer**, puis sur **Activer**.
 
-Pour une mise à jour, les droits et les réglages, suivez le [guide administrateur](https://lrydark.github.io/rt/administrateur/).
+Pour une mise à jour, les droits et les réglages, suivez le [guide administrateur](https://glpi-jcd.github.io/rt/administrateur/).
 
 ## Documentation
 
-- [Guide utilisateur](https://lrydark.github.io/rt/utilisateur/) : saisir un temps de trajet, ouvrir l'itinéraire, chronomètre, créer un demandeur
-- [Guide administrateur](https://lrydark.github.io/rt/administrateur/) : installation, droits, chronomètre, clé OpenRouteService, mail des identifiants, dépannage
-- [Documentation développeur](https://lrydark.github.io/rt/developpeur/) : architecture, crochets GLPI, données, tests, différences entre GLPI 11 et GLPI 12
+- [Guide utilisateur](https://glpi-jcd.github.io/rt/utilisateur/) : saisir un temps de trajet, ouvrir l'itinéraire, chronomètre, créer un demandeur
+- [Guide administrateur](https://glpi-jcd.github.io/rt/administrateur/) : installation, droits, chronomètre, clé OpenRouteService, mail des identifiants, dépannage
+- [Documentation développeur](https://glpi-jcd.github.io/rt/developpeur/) : architecture, crochets GLPI, données, tests, différences entre GLPI 11 et GLPI 12
 
 ## Licence
 
