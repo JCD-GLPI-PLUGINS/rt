@@ -2,6 +2,17 @@
 
 ## 1.6.4 — 2026-11-02
 
+### Republication du 09/11/2026 (même numéro de version)
+
+Copier les fichiers suffit : aucune modification de base.
+
+- **Itinéraire, point de départ par défaut** : il était écrit en dur dans le plugin (l'adresse d'une agence).
+  Il est lu dans l'adresse de l'entité racine (Administration → Entités → Entité racine → Adresse), avec ses
+  coordonnées si elles sont saisies, sinon géocodé. Sans adresse ni position de l'appareil, la fenêtre l'indique.
+  **Avant de mettre à jour**, renseignez l'adresse de l'entité racine.
+- **Désinstallation** : les droits du plugin et le gabarit « RT Ajout Demandeur » sont maintenant retirés, en plus des
+  tables.
+
 ### Republication du 08/11/2026 (même numéro de version)
 
 Copier les fichiers suffit : aucune modification de base.

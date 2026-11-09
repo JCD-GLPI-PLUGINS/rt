@@ -596,5 +596,9 @@ class PluginRtConfig extends CommonDBTM
          $migration->displayMessage("Uninstalling $table");
          $migration->dropTable($table);
       }
+
+      // Gabarit créé par le plugin : supprimé définitivement, avec ses traductions et ses liens aux notifications.
+      $template = new NotificationTemplate();
+      $template->deleteByCriteria(['name' => 'RT Ajout Demandeur', 'comment' => 'Created by the plugin RT'], true);
    }
 }
