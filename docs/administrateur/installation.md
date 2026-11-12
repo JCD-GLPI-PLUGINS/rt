@@ -21,7 +21,7 @@ inversement.
 ## Installer
 
 1. Téléchargez l'archive de la version qui correspond à votre GLPI, depuis les
-   [releases du dépôt](https://github.com/GLPI-JCD/rt/releases).
+   [releases du dépôt](https://jcd-forgejo.francecentral.cloudapp.azure.com/GLPI_PLUGIN_JORIS/rt/releases).
 2. Décompressez-la dans le dossier `plugins` de GLPI : le dossier doit s'appeler `rt`.
 3. **Configuration → Plugins** : **Installer**, puis **Activer** le plugin **Route Time**.
 

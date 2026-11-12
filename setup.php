@@ -50,7 +50,7 @@ function plugin_version_rt() { // fonction version du plugin (verification et af
       'name'           => _n('Route Time', 'Route Time', 2, 'rt'),
       'version'        => PLUGIN_RT_VERSION,
       'author'         => 'REINERT Joris',
-      'homepage'       => 'https://glpi-jcd.github.io/rt/',
+      'homepage'       => 'https://jcd-forgejo.francecentral.cloudapp.azure.com/GLPI_PLUGIN_JORIS/rt/src/branch/GLPI_12/docs/index.md',
       'requirements'   => [
          'glpi' => [
             'min' => PLUGIN_RT_MIN_GLPI,
