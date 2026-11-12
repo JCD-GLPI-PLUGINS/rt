@@ -24,9 +24,9 @@ RT (*Route Time*) est un plugin pour GLPI qui ajoute au ticket ce qui entoure un
 
 | GLPI | Branche | Version du plugin | Téléchargement |
 |---|---|---|---|
-| 12.0.x | [`GLPI_12`](https://jcd-forgejo.francecentral.cloudapp.azure.com/GLPI_PLUGIN_JORIS/rt/src/branch/GLPI_12) | 1.7.1 | pas encore publiée |
-| 11.0 à 11.2 | [`GLPI_11`](https://jcd-forgejo.francecentral.cloudapp.azure.com/GLPI_PLUGIN_JORIS/rt/src/branch/GLPI_11) | 1.6.4 | [rt-GLPI_11-1.6.4](https://jcd-forgejo.francecentral.cloudapp.azure.com/GLPI_PLUGIN_JORIS/rt/releases/tag/rt-GLPI_11-1.6.4) |
-| 10.0 à 10.2 | [`GLPI_10`](https://jcd-forgejo.francecentral.cloudapp.azure.com/GLPI_PLUGIN_JORIS/rt/src/branch/GLPI_10) | 1.5.5 (figée) | [rt-1.5.5](https://jcd-forgejo.francecentral.cloudapp.azure.com/GLPI_PLUGIN_JORIS/rt/releases/tag/rt-1.5.5) |
+| 12.0.x | `GLPI_12` | 1.7.1 | pas encore publiée |
+| 11.0 à 11.2 | `GLPI_11` | 1.6.4 | `rt-GLPI_11-1.6.4` |
+| 10.0 à 10.2 | `GLPI_10` | 1.5.5 (figée) | `rt-1.5.5` |
 
 Prenez la version qui correspond à votre GLPI : une version prévue pour une série de GLPI ne s'installe pas sur une autre.
 La version pour GLPI 10 est figée : elle ne reçoit plus de correctifs. Seules les versions pour GLPI 11 et GLPI 12 évoluent.
