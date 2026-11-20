@@ -2,6 +2,10 @@
 
 ## 1.6.4 — 2026-11-02
 
+### Republication du 20/11/2026 (même numéro de version)
+
+La version pour GLPI 12 porte désormais le même numéro que celle pour GLPI 11 : **1.6.4** (elle s'appelait 1.7.1). Seule l'étiquette dit la série : `rt-1.6.4_glpi11` et `rt-1.6.4_glpi12`. Depuis la première publication de la 1.6.4 : liens vers la documentation sur le Forgejo de JCD ; itinéraire : départ lu dans l'entité racine ; désinstallation complète. Aucun changement de base.
+
 ### Republication du 09/11/2026 (même numéro de version)
 
 Copier les fichiers suffit : aucune modification de base.

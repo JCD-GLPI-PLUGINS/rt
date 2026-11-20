@@ -38,7 +38,7 @@ le ticket affiche les deux. Avec le plugin **RP**, il peut figurer sur le rappor
 | GLPI | Version du plugin | Branche |
 |---|---|---|
 | GLPI 11.0.x | 1.6.4 | `GLPI_11` |
-| GLPI 12.0.x | 1.7.1 | `GLPI_12` |
+| GLPI 12.0.x | 1.6.4 | `GLPI_12` |
 
 Les écrans sont les mêmes dans les deux versions. Les captures de cette documentation viennent d'une instance de
 test : **toutes les données sont fictives** (clients, tickets, adresses, personnes).

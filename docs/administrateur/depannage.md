@@ -34,7 +34,7 @@ proposé que dans les tâches).
 
 ## La configuration a été remise à zéro après une mise à jour
 
-C'était le cas des versions antérieures à 1.6.4 (GLPI 11) et 1.7.1 (GLPI 12), qui recréaient la table de
+C'était le cas des versions antérieures à 1.6.4 (1.7.1 dans l'ancienne numérotation de GLPI 12), qui recréaient la table de
 configuration. Ressaisissez les réglages une fois : les mises à jour suivantes les gardent.
 
 ## La création d'un demandeur échoue
