@@ -44,4 +44,4 @@ test (tickets fictifs MAIRIEEXEMPLE et CABINETDEMO) avant toute mise en producti
 
 1. Monter `PLUGIN_RT_VERSION` dans `setup.php` et écrire la section du `CHANGELOG.md`.
 2. Si la base change : colonne ajoutée dans l'`install()` de la classe concernée, sans supprimer la table.
-3. Pousser, attendre la CI verte, créer la release (`rt-GLPI_11-x.y.z` ou série GLPI 12).
+3. Pousser, attendre la CI verte, créer la release (`rt-x.y.z_glpi11` et `rt-x.y.z_glpi12`, même numéro sur les deux branches).

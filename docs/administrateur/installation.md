@@ -37,7 +37,7 @@ installe. Ouvrez ensuite les droits aux autres profils (voir [Droits](droits.md)
 En ligne de commande : `php bin/console plugin:install rt --force` (en tant qu'utilisateur du serveur web).
 
 La mise à jour garde vos réglages (chronomètre, clé OpenRouteService, gabarit) et les temps de trajet saisis : seules
-les colonnes manquantes sont ajoutées. Les versions antérieures à 1.6.4 (GLPI 11) et 1.7.1 (GLPI 12) remettaient la
+les colonnes manquantes sont ajoutées. Les versions antérieures à 1.6.4 (1.7.1 dans l'ancienne numérotation de GLPI 12) remettaient la
 configuration à zéro à chaque mise à jour ; vérifiez-la une fois après être passé à ces versions.
 
 ## Désinstaller
