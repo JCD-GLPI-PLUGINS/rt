@@ -17,7 +17,16 @@ plugin. Sur GLPI 12, la page est en *zone sensible* : GLPI redemande votre mot d
 |---|---|
 | **Affichage du récapitulatif des durées dans le ticket.** | La section *Temps passé (tâches / trajets)* du panneau de droite. |
 | **Affichage de l'onglet temps de trajet dans le ticket.** | L'onglet *Temps de trajet*. |
+
+## Info entité
+
+| Réglage | Effet |
+|---|---|
+| **Afficher Info entité dans le ticket** | L'adresse du client et le lien vers ses tickets, pour les profils qui ont le droit *Affichage des infos sur les entités*. Coupé, la ligne disparaît de tous les tickets et le droit est grisé dans les profils (il est gardé). |
+| **Afficher l'itinéraire** | L'icône de carte à côté de l'adresse. Coupé, l'adresse reste. Sans effet quand *Info entité* est coupé, ou sur une entité sans adresse. |
 | **Clé API OpenRouteService (itinéraires).** | La clé du service qui calcule les itinéraires (voir ci-dessous). |
+
+Un réglage sans effet est grisé ; sa valeur est gardée.
 
 ## La clé OpenRouteService
 

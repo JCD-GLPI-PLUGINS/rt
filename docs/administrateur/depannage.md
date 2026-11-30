@@ -26,6 +26,12 @@ HTTPS (les navigateurs ne donnent la position qu'en HTTPS). La fenêtre part alo
 racine** (voir [Configuration](configuration.md)). Si celle-ci n'est pas renseignée, la fenêtre affiche *Point de
 départ inconnu*.
 
+## Info entité ou l'icône de carte n'apparaît pas
+
+- Réglage coupé dans la [configuration](configuration.md), ou droit *Affichage des infos sur les entités* manquant.
+- L'entité n'a ni commentaire ni adresse (*Info entité*), ou pas d'adresse (icône de carte).
+- Ce n'est pas un ticket : *Info entité* n'existe pas sur les problèmes et les changements.
+
 ## Le champ Temps de trajet n'apparaît pas dans les tâches
 
 Droit *Temps de trajet → Créer* manquant, ticket résolu ou clos, ou formulaire de suivi ou de solution (le champ n'est
@@ -33,7 +39,7 @@ proposé que dans les tâches).
 
 ## Le chronomètre ou le bouton « Ajouter » a disparu
 
-RT 1.6.5 ne les contient plus : ils sont dans le plugin **Compléments**, qui reprend leurs réglages et leurs droits.
+Depuis la 1.6.5, RT ne les contient plus : ils sont dans le plugin **Compléments**, qui reprend leurs réglages et leurs droits.
 Installez-le et activez-le.
 
 ## La configuration a été remise à zéro après une mise à jour

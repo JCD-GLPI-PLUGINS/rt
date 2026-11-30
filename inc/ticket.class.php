@@ -610,6 +610,24 @@ class PluginRtTicket extends CommonDBTM {
       }
    }
 
+   /**
+    * Tâche ou ticket supprimé définitivement : son temps de trajet part avec lui. Sans cela, il restait compté dans les
+    * totaux du ticket.
+    */
+   static function purgeRouteTime(CommonDBTM $item): void {
+      global $DB;
+
+      $id = (int)$item->getID();
+      if ($id <= 0) {
+         return;
+      }
+      if ($item instanceof TicketTask) {
+         $DB->delete(self::getTable(), ['tasks_id' => $id]);
+      } else if ($item instanceof Ticket) {
+         $DB->delete(self::getTable(), ['tickets_id' => $id]);
+      }
+   }
+
    static function postShowItemNewTicketRT($params){
       global $DB;
 
@@ -665,7 +683,9 @@ class PluginRtTicket extends CommonDBTM {
       if($EntitieAddress == 0 && $ticketId > 0){
          $EntitieAddress = 1;
 
-         if(Session::haveRight("plugin_rt_affichage", READ)){
+         // Réglages du plugin : Info entité, et l'itinéraire qui l'accompagne.
+         $rt_config = new PluginRtConfig();
+         if($rt_config->showInfo() && Session::haveRight("plugin_rt_affichage", READ)){
 
             $result = $DB->doQuery("SELECT glpi_entities.id, address, postcode, town, country, comment FROM glpi_entities INNER JOIN glpi_tickets ON glpi_entities.id = glpi_tickets.entities_id WHERE glpi_tickets.id = $ticketId")->fetch_object();
 
@@ -700,8 +720,11 @@ class PluginRtTicket extends CommonDBTM {
             }*/
 
 
-            // Inclure le fragment du modal ORS une seule fois
-            include GLPI_ROOT . '/plugins/rt/front/maps.form.php';
+            // Itinéraire : le fragment du modal ORS, une seule fois. Une entité sans adresse n'a pas d'itinéraire.
+            $show_route = $rt_config->showRoute() && !empty($address);
+            if ($show_route) {
+               include GLPI_ROOT . '/plugins/rt/front/maps.form.php';
+            }
 
             if (!empty($complement) || !empty($address)) {
 
@@ -709,7 +732,7 @@ class PluginRtTicket extends CommonDBTM {
                $destination_text = trim($address);
 
                // 2) Bouton Navigation (compact, inline)
-               $navBtn = sprintf(
+               $navBtn = !$show_route ? '' : sprintf(
                   '<button type="button" class="btn btn-link btn-sm p-0 js-open-route" ' .
                   'data-dest="%s" title="%s" ' .
                   'style="display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto;">' .

@@ -11,7 +11,7 @@ nav_order: 1
 | Composant | GLPI 11 (branche `GLPI_11`) | GLPI 12 (branche `GLPI_12`) |
 |---|---|---|
 | GLPI | 11.0.x | 12.0.x |
-| Version du plugin | 1.6.5 | 1.6.5 |
+| Version du plugin | 1.6.6 | 1.6.6 |
 | PHP | 8.2 ou plus | 8.3 ou plus |
 | Facultatif | Clé **OpenRouteService** (itinéraires) ; plugin **RP** (temps de trajet sur les rapports) | idem |
 
@@ -33,7 +33,7 @@ profil qui installe. Ouvrez ensuite les droits aux autres profils (voir [Droits]
 1. Remplacez le dossier `plugins/rt` par celui de la nouvelle version.
 2. **Configuration → Plugins** : cliquez sur **Mettre à jour** en face du plugin, puis **Activer**.
 
-### Vers la 1.6.5
+### Depuis une version d'avant la 1.6.5
 
 1. **Avant** : renseignez l'adresse de l'**entité racine** (Administration → Entités), point de départ par défaut des
    itinéraires.

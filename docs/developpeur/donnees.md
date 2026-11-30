@@ -11,7 +11,10 @@ nav_order: 2
 | Table | Contenu |
 |---|---|
 | `glpi_plugin_rt_tickets` | Un temps de trajet : `tasks_id` (unique), `tickets_id`, `entities_id`, `date_creation`, `routetime` (minutes), `users_id`. |
-| `glpi_plugin_rt_configs` | La configuration, une ligne : `showtime`, `fromonglettrajet`, `ORS_API_KEY`. |
+| `glpi_plugin_rt_configs` | La configuration, une ligne : `showtime`, `fromonglettrajet`, `showinfo`, `showroute`, `ORS_API_KEY`. |
+
+Une ligne part avec sa tâche (ou son ticket) supprimée définitivement. Les lignes orphelines d'avant la 1.6.6 sont
+laissées en place.
 
 Le champ du formulaire de tâche (`routetime_quantity`) est en **secondes** ; la table stocke des **minutes**. Les
 totaux du ticket additionnent `glpi_tickettasks.actiontime` (secondes) et `routetime` (minutes).
