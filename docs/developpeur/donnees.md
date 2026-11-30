@@ -11,13 +11,18 @@ nav_order: 2
 | Table | Contenu |
 |---|---|
 | `glpi_plugin_rt_tickets` | Un temps de trajet : `tasks_id` (unique), `tickets_id`, `entities_id`, `date_creation`, `routetime` (minutes), `users_id`. |
-| `glpi_plugin_rt_configs` | La configuration, une ligne : `showtimer`, `showactivatetimer`, `showPlayPauseButton`, `showColorTimer`, `showBackgroundTimer`, `showcolorbutton`, `showtime`, `fromonglettrajet`, `gabarit`, `mail`, `ORS_API_KEY`. |
+| `glpi_plugin_rt_configs` | La configuration, une ligne : `showtime`, `fromonglettrajet`, `ORS_API_KEY`. |
 
 Le champ du formulaire de tâche (`routetime_quantity`) est en **secondes** ; la table stocke des **minutes**. Les
 totaux du ticket additionnent `glpi_tickettasks.actiontime` (secondes) et `routetime` (minutes).
 
-L'installation crée aussi le gabarit de notification **RT Ajout Demandeur** (commentaire *Created by the plugin RT*).
-La désinstallation supprime les deux tables ; le gabarit et les droits restent.
+Les colonnes d'avant la 1.6.5 (`showtimer`, `showactivatetimer`, `showPlayPauseButton`, `showColorTimer`,
+`showBackgroundTimer`, `showcolorbutton`, `gabarit`, `mail`) et les droits `plugin_rt_add` et `plugin_rt_chrono` sont retirés
+à la mise à jour **une fois que Compléments les a repris** (contexte `plugin:complements` présent dans la configuration) ;
+sinon ils l'attendent.
+
+La désinstallation supprime les deux tables, les droits et le gabarit de notification **RT Ajout Demandeur** des versions
+d'avant la 1.6.5 (commentaire *Created by the plugin RT*).
 
 ## Droits
 
@@ -25,8 +30,6 @@ La désinstallation supprime les deux tables ; le gabarit et les droits restent.
 |---|---|
 | `plugin_rt_rt` | Lecture (onglet, récapitulatif), création (champ de la tâche), mise à jour, purge |
 | `plugin_rt_affichage` | Lecture (*Info entité*, itinéraire) |
-| `plugin_rt_chrono` | Lecture (chronomètre) |
-| `plugin_rt_add` | Création (bouton *Ajouter* et `front/traitement.php`) |
 
 ## Ce que lisent les autres plugins
 

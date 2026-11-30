@@ -437,15 +437,16 @@ class PluginRtTicket extends CommonDBTM {
 
       global $DB, $CFG_GLPI;
 
+      // Tâche modifiée sans son formulaire (case « fait », planning, autre plugin) : le trajet n'est pas concerné. Sans ce
+      // contrôle, il était remis à zéro.
+      if (!isset($item->input['routetime_quantity'])) {
+         return;
+      }
+
       if(Session::haveRight("plugin_rt_rt", UPDATE)){
          $table      = self::getTable();
          $id_tasks   = $item->getID();
-
-         if(!isset($item->input['routetime_quantity'])){
-            $quantity = 0;
-         }else{
-            $quantity = (int)($item->input['routetime_quantity']/60);
-         }
+         $quantity   = (int)($item->input['routetime_quantity']/60);
 
          if ($item->isNewItem()) {
             return;
@@ -610,13 +611,13 @@ class PluginRtTicket extends CommonDBTM {
    }
 
    static function postShowItemNewTicketRT($params){
-      global $DB, $EntitieAddress, $timerOn;
+      global $DB;
 
       $item = $params['item'];
       if (!is_object($item) || !method_exists($item, 'getType')) {
          return;
       }
-      
+
       // Affichage du temps de trajet sous forme de badge sur la tache.
       switch ($item->getType()) {
          case 'TicketTask':
@@ -633,7 +634,7 @@ class PluginRtTicket extends CommonDBTM {
             }
 
             //$time = str_replace(":", "h", gmdate("H:i",$time));
-         
+
             // conversion du temps pour l'affichage
             $heures = floor($time / 60);
             $minutes_restantes = $time % 60;
@@ -642,287 +643,26 @@ class PluginRtTicket extends CommonDBTM {
             $fa_icon = ($Times > 0 ? ' fa-car ' : '');
             // mise en varibale des éléments à afficher
             $icon = "<span class='badge text-wrap ms-1 d-none d-md-block' style='color:black'><i id='rt_faclock_{$task_id}' class='fa{$fa_icon}'></i> $total_route </span>";
-         
+
             if ($Times > 0) { // affichage des éléments sous forme de badge en JS 
                self::appendTaskBadgeScript((int)$task_id, $icon);
             }
          break;
       }  
-         
-      if(Session::haveRight("plugin_rt_add", CREATE)){
-         $ticketId = (int)($_GET['id'] ?? 0);
-         if(empty($ticketId)){
-            echo'<div class="modal fade" id="AddUser" tabindex="-1" aria-labelledby="AddUserLabel" aria-hidden="true">';
-            echo'<div class="modal-dialog">';
-               echo'<div class="modal-content">';
-                  echo'<div class="modal-header">';
-                     echo"<h5 class='modal-title' id='AddUserLabel'>Ajout d'un demandeur</h5>";
-                     echo'<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>';
-                  echo'</div>';
-                     echo'<div class="modal-body">';
-                     ?><style> /*Style du modale et du tableau */
-                           .modal-dialog { 
-                              max-width: 700px; 
-                              margin: 1.75rem auto; 
-                           }
-                           .table td, .table td { 
-                              border: none !important;
-                           }
-                     </style><?php 
-                        //echo "<form id='monFormulaire' method=\"post\" name=\"formReport\">";
-                           echo '<div class="table-responsive">';
-                              echo "<table class='table'>"; 
-                              // Entity
-                                 echo "<tr id='bar'>";
-                                    echo "<td class='table-secondary'>";
-                                       echo '';
-                                    echo "</td>";
-
-                                    echo "<td>";
-                                          echo "<label for='name'>Entité du demandeur</label><br>";
-                                             Dropdown::show('Entity', [
-                                                'name' => 'add_user_for_entities_id',
-                                                'width'  => '80%',
-                                             ]);                                   
-                                       echo "</select>";
-                                    echo "</td>";
-                                 echo "</tr>";
-
-                              // Nom / Prénom
-                                 echo "<tr id='bar'>";
-                                    echo "<td class='table-secondary'>";
-                                       echo "";
-                                    echo "</td>";
-
-                                    echo "<td>";
-                                          echo '<label for="nom">Nom de famille</label><br>';
-                                       echo '<input type="text" id="lastname" name="nom" placeholder="Nom" required>';
-                                    echo "</td>";
-
-                                    echo "<td>";
-                                          echo '<label for="prenom">Prénom</label><br>';
-                                       echo '<input type="text" id="firstname" name="prenom" placeholder="Prénom" required>';
-                                    echo "</td>";
-                                 echo "</tr>";
-
-                              // Téléphone / email
-                                 echo "<tr>";
-                                    echo "<td class='table-secondary'>";
-                                       echo '';
-                                    echo "</td>"; 
-
-                                    echo "<td>";
-                                          echo '<label for="phone">Numéro de téléphone</label><br>';
-                                       echo '<input type="tel" id="phone" name="phone" placeholder="Téléphone">';
-                                    echo "</td>";
-   
-                                       echo "<td>";
-                                          $config = new PluginRtConfig();
-                                          if ($config->fields['mail'] == 1){
-                                             echo "<label for='email'>Courriels</label> <label class='ms-2 fw-normal'><input type='checkbox' id='mailto' name='mailto' value='false' onchange='chState(this)'> Envoyer l'identifiant et le mot de passe par mail</label><br>";
-                                          }else{
-                                             echo "<label for='email'>Courriels</label><input type='checkbox' id='mailto' name='mailto' value='false' style='visibility: hidden;' disabled><br>";
-                                          }  
-                                          echo "<input type='mail' id='mail' name='email' required style='widtd: 850px;' placeholder='Courriels'>";
-                                       echo "</td>";
-                                    echo "</tr>";
-                                    echo "<input id='url' name='url' type='hidden' value=".PLUGIN_RT_WEBDIR." />";
-                                 echo "</table>"; 
-                              echo "</div>";
-                           //Html::closeForm(); 
-                           echo '<div id="resultat"></div>';
-                        echo '</div>';
-                     echo '<div class="modal-footer">';
-                        echo '<button id="submit" class="btn btn-primary">Envoyer</button>';
-                        echo '<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>';
-                     echo '</div>';
-                  echo '</div>';
-               echo '</div>';
-               echo '</div>';
-
-               //$entitie = "<div class='d-grid gap-2 d-md-block'><button id='btnAjouterDemandeur'type='button' style='border: 1px solid; margin-left: -103px;' class='btn-sm btn-outline-secondary' data-bs-toggle='modal' data-bs-target='#AddUser'><i class='fas fa-plus'></i> Ajouter</button></div>";
-               $entitie = "<div class='d-flex align-items-start'><div class='flex-grow-1'></div><a href='#' id='btnAjouterDemandeur' class='btn btn-sm btn-outline-secondary ms-2' data-bs-toggle='modal' data-bs-target='#AddUser'><i class='ti ti-plus'></i> <span>Ajouter</span></a></div>";
-
-               $script = <<<JAVASCRIPT
-                  function chState(element) {
-                     if(element.checked) 
-                        element.value = 'true'; 
-                     else
-                        element.value = 'false';
-                  }
-
-                  $(document).ready(function() {
-                     var boutonExist = document.getElementById('btnAjouterDemandeur');
-                     if (boutonExist === null) {
-                        var labelDemandeur = $(".accordion-actors .form-field").first().find("label");
-                        labelDemandeur.wrap("<div class='d-flex align-items-center'></div>");
-                        labelDemandeur.after("<div class='ms-auto'>{$entitie}</div>");
-                     }
-
-                     document.getElementById('submit').addEventListener('click', function() {
-                        var lastname = document.getElementById('lastname').value;
-                        var firstname = document.getElementById('firstname').value;
-                        var mail = document.getElementById('mail').value;
-                        var phone = document.getElementById('phone').value;
-                        var url = document.getElementById('url').value;
-                        var checkbox = document.getElementById('mailto');
-                        var id_element_select = document.querySelector('[name="add_user_for_entities_id"]').id;
-                        var entity_id = document.getElementById(id_element_select).value;
-
-                        $.ajax({ 
-                           // POST : la création d'un compte ne passe plus par une adresse qu'un lien piégé
-                           // suffirait à appeler (GLPI 11 ajoute lui-même le jeton CSRF aux appels jQuery).
-                           type: "POST",
-                           url: url + "/front/traitement.php",
-                           data: {
-                              lastname: lastname,
-                              firstname: firstname,
-                              mail: mail,
-                              phone: phone,
-                              entity_id: entity_id,
-                              mailto: checkbox.value
-                           },
-                           success: function(response) {
-                              $('#AddUser').modal('hide');
-
-                              let html = "";
-
-                              if (response.success && response.success.length > 0) {
-                                 html += `<div class='alert alert-success'><ul>`;
-                                 response.success.forEach(function(msg) {
-                                    html += `<li>` + msg + `</li>`;
-                                 });
-                                 html += `</ul></div>`;
-                              }
-
-                              if (response.errors && response.errors.length > 0) {
-                                 html += `<div class='alert alert-danger'><ul>`;
-                                 response.errors.forEach(function(msg) {
-                                    html += `<li>` + msg + `</li>`;
-                                 });
-                                 html += `</ul></div>`;
-                              }
-
-                              if (response.data) {
-                                 html += `
-                                    <p style="margin-top: 25px;">
-                                       <strong>Identifiant créé :</strong> 
-                                       <span id="userField">********</span></br>
-                                       <strong>Mot de passe temporaire créé :</strong> 
-                                       <span id="passwordField">********</span>
-                                    </p>
-                                    <button id="togglePassword" class="btn btn-secondary">Voir mot de passe</button>
-                                 `;
-                              }
-
-                              glpi_html_dialog({
-                                 title: 'Résultat',
-                                 body: html,
-                                 buttons: [
-                                    {
-                                       text: "Fermer",
-                                       click: function() {
-                                          $(this).dialog("close");
-                                       }
-                                    }
-                                 ]
-                              });
-
-                              if (response.data) {
-                                 $('#userField').text(response.data.user);
-                                 $('#togglePassword').on('click', function () {
-                                    var field = $('#passwordField');
-                                    if (field.text() === '********') {
-                                       field.text(response.data.password);
-                                       $(this).text('Masquer mot de passe');
-                                    } else {
-                                       field.text('********');
-                                       $(this).text('Voir mot de passe');
-                                    }
-                                 });
-                              }
-                           },
-                           error: function(err) {
-                              $('#AddUser').modal('hide');
-                              try {
-                                 var errorResponse = JSON.parse(err.responseText);
-                                 let html = "";
-
-                                 if (errorResponse.success && errorResponse.success.length > 0) {
-                                    html += `<div class='alert alert-success'><ul>`;
-                                    errorResponse.success.forEach(function(msg) {
-                                       html += `<li>` + msg + `</li>`;
-                                    });
-                                    html += `</ul></div>`;
-                                 }
-
-                                 if (errorResponse.errors && errorResponse.errors.length > 0) {
-                                    html += `<div class='alert alert-danger'><ul>`;
-                                    errorResponse.errors.forEach(function(msg) {
-                                       html += `<li>` + msg + `</li>`;
-                                    });
-                                    html += `</ul></div>`;
-                                 }
-
-                                 if (errorResponse.data) {
-                                    html += `
-                                       <p style="margin-top: 25px;">
-                                          <strong>Identifiant créé :</strong> 
-                                          <span id="userField">********</span></br>
-                                          <strong>Mot de passe temporaire créé :</strong> 
-                                          <span id="passwordField">********</span>
-                                       </p>
-                                       <button id="togglePassword" class="btn btn-secondary">Voir mot de passe</button>
-                                    `;
-                                 }
-
-                                 glpi_html_dialog({
-                                    title: 'Résultat',
-                                    body: html,
-                                    buttons: [
-                                       {
-                                          text: "Fermer",
-                                          click: function() {
-                                             $(this).dialog("close");
-                                          }
-                                       }
-                                    ]
-                                 });
-
-                                 if (errorResponse.data) {
-                                    $('#userField').text(errorResponse.data.user);
-                                    $('#togglePassword').on('click', function () {
-                                       var field = $('#passwordField');
-                                       if (field.text() === '********') {
-                                          field.text(errorResponse.data.password);
-                                          $(this).text('Masquer mot de passe');
-                                       } else {
-                                          field.text('********');
-                                          $(this).text('Voir mot de passe');
-                                       }
-                                    });
-                                 }
-
-                              } catch (e) {
-                                 alert("Erreur lors de la gestion : " + e.message);
-                              }
-                           }
-                        });
-                     });
-                  });
-               JAVASCRIPT;
-
-            echo Html::scriptBlock($script);
-         }
-      }
    }
 
    static function postShowItemNewTaskRT($params){
-      global $DB, $EntitieAddress, $timerOn;
-      
-      // Affichage des infos de l'entité.
-      $ticketId   = (int)($_GET['id'] ?? 0);
-      if($EntitieAddress == 0 && $ticketId != 0 && !empty($ticketId)){
+      global $DB, $EntitieAddress;
+
+      // Affichage des infos de l'entité : sur la fiche d'un ticket seulement. GLPI appelle ce crochet pour toutes les
+      // fiches (problème, ordinateur, entité…) et pour chaque ligne du fil : sans ce contrôle, le problème n° 50 montrait
+      // l'adresse du client du ticket n° 50.
+      $item = $params['item'] ?? null;
+      if (!($item instanceof Ticket)) {
+         return;
+      }
+      $ticketId   = (int)$item->getID();
+      if($EntitieAddress == 0 && $ticketId > 0){
          $EntitieAddress = 1;
 
          if(Session::haveRight("plugin_rt_affichage", READ)){
@@ -1018,275 +758,6 @@ class PluginRtTicket extends CommonDBTM {
 
                echo Html::scriptBlock($script);
             }
-         }
-
-         if(Session::haveRight("plugin_rt_add", CREATE)){
-            /**
-             * @param $title
-            * @param $text
-            */
-               echo'<div class="modal fade" id="AddUser" tabindex="-1" aria-labelledby="AddUserLabel" aria-hidden="true">';
-               echo'<div class="modal-dialog">';
-                  echo'<div class="modal-content">';
-                     echo'<div class="modal-header">';
-                        echo"<h5 class='modal-title' id='AddUserLabel'>Ajout d'un demandeur</h5>";
-                        echo'<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>';
-                     echo'</div>';
-                        echo'<div class="modal-body">';
-                        ?><style> /*Style du modale et du tableau */
-                              .modal-dialog { 
-                                 max-width: 700px; 
-                                 margin: 1.75rem auto; 
-                              }
-                              .table td, .table td { 
-                                 border: none !important;
-                              }
-                        </style><?php 
-                           //echo "<form id='monFormulaire' method=\"post\" name=\"formReport\">";
-                              echo '<div class="table-responsive">';
-                                 echo "<table class='table'>"; 
-                                 // Entity
-                                    echo "<tr id='bar'>";
-                                       echo "<td class='table-secondary'>";
-                                          echo '';
-                                       echo "</td>";
-
-                                       echo "<td>";
-                                             echo "<label for='name'>Entité du demandeur</label><br>";
-                                                Dropdown::show('Entity', [
-                                                   'name'   => 'add_user_for_entities_id',
-                                                   'width'  => '80%',
-                                                   'value'  => isset($result) ? $result->id : 0,
-                                                ]);                                   
-                                          echo "</select>";
-                                       echo "</td>";
-                                    echo "</tr>";
-
-                                 // Nom / Prénom
-                                    echo "<tr id='bar'>";
-                                       echo "<td class='table-secondary'>";
-                                          echo "";
-                                       echo "</td>";
-
-                                       echo "<td>";
-                                             echo '<label for="nom">Nom de famille</label><br>';
-                                          echo '<input type="text" id="lastname" name="nom" placeholder="Nom" required>';
-                                       echo "</td>";
-
-                                       echo "<td>";
-                                             echo '<label for="prenom">Prénom</label><br>';
-                                          echo '<input type="text" id="firstname" name="prenom" placeholder="Prénom" required>';
-                                       echo "</td>";
-                                    echo "</tr>";
-
-                                 // Téléphone / email
-                                    echo "<tr>";
-                                       echo "<td class='table-secondary'>";
-                                          echo '';
-                                       echo "</td>"; 
-
-                                       echo "<td>";
-                                             echo '<label for="phone">Numéro de téléphone</label><br>';
-                                          echo '<input type="tel" id="phone" name="phone" placeholder="Téléphone">';
-                                       echo "</td>";
-      
-                                       echo "<td>";
-                                          $config = new PluginRtConfig();
-                                          if ($config->fields['mail'] == 1){
-                                             echo "<label for='email'>Courriels</label> <label class='ms-2 fw-normal'><input type='checkbox' id='mailto' name='mailto' value='false' onchange='chState(this)'> Envoyer l'identifiant et le mot de passe par mail</label><br>";
-                                          }else{
-                                             echo "<label for='email'>Courriels</label><input type='checkbox' id='mailto' name='mailto' value='false' style='visibility: hidden;' disabled><br>";
-                                          }
-                                          echo "<input type='mail' id='mail' name='email' required style='widtd: 850px;' placeholder='Courriels'>";
-                                       echo "</td>";
-                                    echo "</tr>";
-                                    echo "<input id='url' name='url' type='hidden' value=".PLUGIN_RT_WEBDIR." />";
-                                 echo "</table>"; 
-                              echo "</div>";
-                           //Html::closeForm(); 
-                           echo '<div id="resultat"></div>';
-                        echo '</div>';
-                     echo '<div class="modal-footer">';
-                        echo '<button id="submit" class="btn btn-primary">Envoyer</button>';
-                        echo '<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>';
-                     echo '</div>';
-                  echo '</div>';
-               echo '</div>';
-               echo '</div>';
-
-               //$entitie = "<div class='d-grid gap-2 d-md-block'><button id='btnAjouterDemandeur'type='button' style='border: 1px solid; margin-left: -103px;' class='btn-sm btn-outline-secondary' data-bs-toggle='modal' data-bs-target='#AddUser'><i class='fas fa-plus'></i> Ajouter</button></div>";
-               $entitie = "<div class='d-flex align-items-start'><div class='flex-grow-1'></div><a href='#' id='btnAjouterDemandeur' class='btn btn-sm btn-outline-secondary ms-2' data-bs-toggle='modal' data-bs-target='#AddUser'><i class='ti ti-plus'></i> <span>Ajouter</span></a></div>";
-
-               $script = <<<JAVASCRIPT
-                  function chState(element) {
-                     if(element.checked) 
-                        element.value = 'true'; 
-                     else
-                        element.value = 'false';
-                  }
-
-                  $(document).ready(function() {
-                     var boutonExist = document.getElementById('btnAjouterDemandeur');
-                     if (boutonExist === null) {
-                        var labelDemandeur = $(".accordion-actors .form-field").first().find("label");
-                        labelDemandeur.wrap("<div class='d-flex align-items-center'></div>");
-                        labelDemandeur.after("<div class='ms-auto'>{$entitie}</div>");
-                     }
-
-                     document.getElementById('submit').addEventListener('click', function() {
-                        var lastname = document.getElementById('lastname').value;
-                        var firstname = document.getElementById('firstname').value;
-                        var mail = document.getElementById('mail').value;
-                        var phone = document.getElementById('phone').value;
-                        var url = document.getElementById('url').value;
-                        var checkbox = document.getElementById('mailto');
-                        var id_element_select = document.querySelector('[name="add_user_for_entities_id"]').id;
-                        var entity_id = document.getElementById(id_element_select).value;
-
-                        $.ajax({ 
-                           // POST : la création d'un compte ne passe plus par une adresse qu'un lien piégé
-                           // suffirait à appeler (GLPI 11 ajoute lui-même le jeton CSRF aux appels jQuery).
-                           type: "POST",
-                           url: url + "/front/traitement.php",
-                           data: {
-                              lastname: lastname,
-                              firstname: firstname,
-                              mail: mail,
-                              phone: phone,
-                              entity_id: entity_id,
-                              mailto: checkbox.value
-                           },
-                           success: function(response) {
-                              $('#AddUser').modal('hide');
-
-                              let html = "";
-
-                              if (response.success && response.success.length > 0) {
-                                 html += `<div class='alert alert-success'><ul>`;
-                                 response.success.forEach(function(msg) {
-                                    html += `<li>` + msg + `</li>`;
-                                 });
-                                 html += `</ul></div>`;
-                              }
-
-                              if (response.errors && response.errors.length > 0) {
-                                 html += `<div class='alert alert-danger'><ul>`;
-                                 response.errors.forEach(function(msg) {
-                                    html += `<li>` + msg + `</li>`;
-                                 });
-                                 html += `</ul></div>`;
-                              }
-
-                              if (response.data) {
-                                 html += `
-                                    <p style="margin-top: 25px;">
-                                       <strong>Identifiant créé :</strong> 
-                                       <span id="userField">********</span></br>
-                                       <strong>Mot de passe temporaire créé :</strong> 
-                                       <span id="passwordField">********</span>
-                                    </p>
-                                    <button id="togglePassword" class="btn btn-secondary">Voir mot de passe</button>
-                                 `;
-                              }
-
-                              glpi_html_dialog({
-                                 title: 'Résultat',
-                                 body: html,
-                                 buttons: [
-                                    {
-                                       text: "Fermer",
-                                       click: function() {
-                                          $(this).dialog("close");
-                                       }
-                                    }
-                                 ]
-                              });
-
-                              if (response.data) {
-                                 $('#userField').text(response.data.user);
-                                 $('#togglePassword').on('click', function () {
-                                    var field = $('#passwordField');
-                                    if (field.text() === '********') {
-                                       field.text(response.data.password);
-                                       $(this).text('Masquer mot de passe');
-                                    } else {
-                                       field.text('********');
-                                       $(this).text('Voir mot de passe');
-                                    }
-                                 });
-                              }
-                           },
-                           error: function(err) {
-                              $('#AddUser').modal('hide');
-                              try {
-                                 var errorResponse = JSON.parse(err.responseText);
-                                 let html = "";
-
-                                 if (errorResponse.success && errorResponse.success.length > 0) {
-                                    html += `<div class='alert alert-success'><ul>`;
-                                    errorResponse.success.forEach(function(msg) {
-                                       html += `<li>` + msg + `</li>`;
-                                    });
-                                    html += `</ul></div>`;
-                                 }
-
-                                 if (errorResponse.errors && errorResponse.errors.length > 0) {
-                                    html += `<div class='alert alert-danger'><ul>`;
-                                    errorResponse.errors.forEach(function(msg) {
-                                       html += `<li>` + msg + `</li>`;
-                                    });
-                                    html += `</ul></div>`;
-                                 }
-
-                                 if (errorResponse.data) {
-                                    html += `
-                                       <p style="margin-top: 25px;">
-                                          <strong>Identifiant créé :</strong> 
-                                          <span id="userField">********</span></br>
-                                          <strong>Mot de passe temporaire créé :</strong> 
-                                          <span id="passwordField">********</span>
-                                       </p>
-                                       <button id="togglePassword" class="btn btn-secondary">Voir mot de passe</button>
-                                    `;
-                                 }
-
-                                 glpi_html_dialog({
-                                    title: 'Résultat',
-                                    body: html,
-                                    buttons: [
-                                       {
-                                          text: "Fermer",
-                                          click: function() {
-                                             $(this).dialog("close");
-                                          }
-                                       }
-                                    ]
-                                 });
-
-                                 if (errorResponse.data) {
-                                    $('#userField').text(errorResponse.data.user);
-                                    $('#togglePassword').on('click', function () {
-                                       var field = $('#passwordField');
-                                       if (field.text() === '********') {
-                                          field.text(errorResponse.data.password);
-                                          $(this).text('Masquer mot de passe');
-                                       } else {
-                                          field.text('********');
-                                          $(this).text('Voir mot de passe');
-                                       }
-                                    });
-                                 }
-
-                              } catch (e) {
-                                 alert("Erreur lors de la gestion : " + e.message);
-                              }
-                           }
-                        });
-                     });
-                  });
-               JAVASCRIPT;
-
-            echo Html::scriptBlock($script);
          }
       }
    }

@@ -6,7 +6,7 @@
 >
 > Guide utilisateur pas à pas, guide administrateur et documentation développeur, avec des captures.
 
-RT (*Route Time*) est un plugin pour GLPI qui ajoute au ticket ce qui entoure une intervention sur place : le **temps de trajet** de chaque tâche, les **coordonnées du client** avec son **itinéraire**, le **récapitulatif** du temps passé, un **chronomètre**, et un bouton pour **créer un demandeur** sans quitter le ticket.
+RT (*Route Time*) est un plugin pour GLPI qui ajoute au ticket ce qui entoure une intervention sur place : le **temps de trajet** de chaque tâche, les **coordonnées du client** avec son **itinéraire**, et le **récapitulatif** du temps passé.
 
 ![L'onglet Temps de trajet d'un ticket](docs/images/onglet.png)
 
@@ -16,16 +16,16 @@ RT (*Route Time*) est un plugin pour GLPI qui ajoute au ticket ce qui entoure un
 - **Info entité** : description et adresse du client dans le ticket, lien vers ses autres tickets.
 - **Itinéraire** : calculé avec OpenRouteService depuis la position du technicien (à défaut, l'adresse de l'entité
   racine), puis Google Maps, Waze ou Plans.
-- **Chronomètre** : le temps passé sur le ticket, d'un coup d'œil.
-- **Créer un demandeur** depuis le ticket, avec envoi de ses identifiants par mail.
 - **Rapports** : avec le plugin RP, le temps de trajet figure sur le rapport d'intervention.
+
+Le **chronomètre** et le bouton **Ajouter** un demandeur sont passés dans le plugin **Compléments** (RT 1.6.5 ne les contient plus).
 
 ## Versions
 
 | GLPI | Branche | Version du plugin | Téléchargement |
 |---|---|---|---|
-| 12.0.x | `GLPI_12` | 1.6.4 | `rt-1.6.4_glpi12` |
-| 11.0 à 11.2 | `GLPI_11` | 1.6.4 | `rt-1.6.4_glpi11` |
+| 12.0.x | `GLPI_12` | 1.6.5 | `rt-1.6.5_glpi12` |
+| 11.0 à 11.2 | `GLPI_11` | 1.6.5 | `rt-1.6.5_glpi11` |
 | 10.0 à 10.2 | `GLPI_10` | 1.5.5 (figée) | `rt-1.5.5` |
 
 Prenez la version qui correspond à votre GLPI : une version prévue pour une série de GLPI ne s'installe pas sur une autre.
@@ -46,8 +46,8 @@ Pour une mise à jour, les droits et les réglages, suivez le [guide administrat
 
 ## Documentation
 
-- [Guide utilisateur](docs/utilisateur/index.md) : saisir un temps de trajet, ouvrir l'itinéraire, chronomètre, créer un demandeur
-- [Guide administrateur](docs/administrateur/index.md) : installation, droits, chronomètre, clé OpenRouteService, mail des identifiants, dépannage
+- [Guide utilisateur](docs/utilisateur/index.md) : saisir un temps de trajet, ouvrir l'itinéraire
+- [Guide administrateur](docs/administrateur/index.md) : installation, droits, clé OpenRouteService, dépannage
 - [Documentation développeur](docs/developpeur/index.md) : architecture, crochets GLPI, données, tests, différences entre GLPI 11 et GLPI 12
 - [Journal des modifications](CHANGELOG.md)
 

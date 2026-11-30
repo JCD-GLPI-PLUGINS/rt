@@ -17,8 +17,6 @@ nav_order: 2
 | | Mettre à jour | Changer un temps de trajet (tâche modifiée, action *Mettre à jour* de l'onglet). |
 | | Purger | Supprimer un temps de trajet (action *Supprimer définitivement*). |
 | **Affichage des infos sur les entités** | Lecture | *Info entité* dans le ticket : description et adresse du client, lien vers ses tickets, itinéraire. |
-| **Affichage du chronomètre** | Lecture | Le chronomètre en haut des pages. |
-| **Ajout de demandeur** | Créer | Le bouton *Ajouter* du champ *Demandeur* d'un ticket. Il faut aussi le droit de modifier les tickets. |
 
 Le profil qui installe le plugin reçoit tous ces droits ; les autres profils n'en ont aucun tant que vous ne les
 ouvrez pas.
@@ -27,10 +25,9 @@ ouvrez pas.
 
 | Profil | Ce qu'il lui faut |
 |---|---|
-| Technicien | Temps de trajet (Lecture, Créer, Mettre à jour) ; Affichage des infos sur les entités ; chronomètre selon vos usages |
-| Hotline, accueil | Affichage des infos sur les entités ; Ajout de demandeur |
+| Technicien | Temps de trajet (Lecture, Créer, Mettre à jour) ; Affichage des infos sur les entités |
+| Hotline, accueil | Affichage des infos sur les entités |
 | Responsable | Temps de trajet, avec Purger pour corriger les erreurs |
 
-{: .warning }
-> **Ajout de demandeur** crée de vrais comptes GLPI, avec le profil par défaut, et peut en envoyer les identifiants
-> par mail. Réservez-le aux personnes qui ouvrent des tickets pour des clients.
+Les droits *Affichage du chronomètre* et *Ajout de demandeur* d'avant la 1.6.5 sont devenus ceux du plugin **Compléments**,
+repris profil par profil.

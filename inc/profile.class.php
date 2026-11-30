@@ -63,16 +63,6 @@ class PluginRtProfile extends Profile {
          'label'    => __('Affichage des infos sur les entités', 'rt'),
          'field'    => 'plugin_rt_affichage',
          'rights'   => [READ    => __('Read')]
-         ],
-         ['itemtype' => 'PluginRtConfig',
-         'label'    => __('Affichage du chronomètre', 'rt'),
-         'field'    => 'plugin_rt_chrono',
-         'rights'   => [READ    => __('Read')]
-         ],
-         ['itemtype' => 'PluginRtConfig',
-         'label'    => __('Ajout de demandeur', 'rt'),
-         'field'    => 'plugin_rt_add',
-         'rights'   => [CREATE  => __('Create')]
          ]
       ];
 
@@ -134,7 +124,7 @@ class PluginRtProfile extends Profile {
          'FROM'   => 'glpi_profilerights',
          'WHERE'  => [
             'profiles_id' => $_SESSION['glpiactiveprofile']['id'],
-            'name'        => ['LIKE', '%plugin_rp%']
+            'name'        => ['LIKE', 'plugin_rt_%']
          ]
       ];
 
@@ -160,7 +150,7 @@ class PluginRtProfile extends Profile {
          'FROM'   => 'glpi_profilerights',
          'WHERE'  => [
             'profiles_id' => $_SESSION['glpiactiveprofile']['id'],
-            'name'        => ['LIKE', '%plugin_rp%']
+            'name'        => ['LIKE', 'plugin_rt_%']
          ]
       ];
 
@@ -172,9 +162,7 @@ class PluginRtProfile extends Profile {
    static function createFirstAccess($profiles_id) {
       self::addDefaultProfileInfos($profiles_id,
                                    ['plugin_rt_rt'             => ALLSTANDARDRIGHT,
-                                    'plugin_rt_chrono'         => ALLSTANDARDRIGHT,
-                                    'plugin_rt_affichage'      => ALLSTANDARDRIGHT,
-                                    'plugin_rt_add'            => ALLSTANDARDRIGHT], true);
+                                    'plugin_rt_affichage'      => ALLSTANDARDRIGHT], true);
 
    }
 
@@ -199,6 +187,8 @@ class PluginRtProfile extends Profile {
       foreach (self::getAllRights(true) as $right) {
          $plugprof->deleteByCriteria(['name' => $right['field']]);
       }
+      // Droits d'avant la 1.6.5 (bouton « + Ajouter », chronomètre), s'ils sont encore là.
+      $plugprof->deleteByCriteria(['name' => ['plugin_rt_add', 'plugin_rt_chrono']]);
    }
 
    /**
