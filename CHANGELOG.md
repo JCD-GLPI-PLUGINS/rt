@@ -1,5 +1,24 @@
 # Journal des changements
 
+## 1.6.5 — 2026-11-30
+
+RT ne s'occupe plus que du trajet : temps de trajet, récapitulatif, *Info entité* et itinéraire.
+
+- **Bouton « + Ajouter » du Demandeur et chronomètre : retirés.** Ils sont dans le plugin **Compléments** (1.1.0 ou plus), qui
+  reprend leurs réglages et leurs droits. RT retire les siens à la mise à jour une fois que Compléments est installé ; sinon
+  il les garde pour lui. Le mail d'identifiants (mot de passe en clair) disparaît avec eux.
+- **Info entité** : seulement sur les tickets. Sur un problème ou un changement, elle affichait l'adresse du client du
+  *ticket* portant le même numéro ; le calcul et la fenêtre d'itinéraire étaient aussi chargés sur toutes les autres fiches.
+- **Temps de trajet effacé** : cocher une tâche « fait », la déplacer dans le planning ou la modifier depuis un autre plugin
+  remettait son temps de trajet à zéro. Il n'est plus touché que par le formulaire de la tâche. Le message « Vous n'avez pas
+  les droits pour mettre à jour le temps de trajet » n'apparaît plus dans ces cas.
+- RT n'impose plus de style aux fenêtres et aux tableaux de toute la page du ticket.
+- **Réglages** : l'onglet s'appelle *Temps de trajet* et ne garde que ses trois réglages.
+- Droits relus au changement de profil : ceux de RT (le nom d'un autre plugin avait été recopié).
+
+Mise à jour : **remplissez l'adresse de l'entité racine** (départ par défaut des itinéraires), installez et activez
+Compléments, puis remplacez le dossier de RT, « Mettre à jour » et « Activer ».
+
 ## 1.6.4 — 2026-11-02
 
 Licence (20/11/2026) : GNU GPL v3 ou ultérieure, la même pour tous les plugins ; texte complet dans `LICENSE`.

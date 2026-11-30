@@ -25,19 +25,20 @@ demandes de fusion, et à la demande (*workflow_dispatch*).
 
 | Règle | Contrôle |
 |---|---|
-| Création d'un demandeur | POST exigé (405 sinon) avant toute écriture ; droit `plugin_rt_add` exigé ; aucun paramètre lu dans `$_GET`. |
-| Fenêtre *Ajout d'un demandeur* | Les deux appels partent en POST, sans paramètre dans l'adresse. |
+| Périmètre | Plus de bouton *Ajouter*, de chronomètre, ni de leurs réglages, droits et fichiers ; plus de style posé sur toute la page. |
+| *Info entité* | Seulement sur la fiche d'un ticket. |
+| Temps de trajet | Gardé quand la tâche est modifiée sans son formulaire ; modifié et remis à zéro par le formulaire. |
+| Reprise par Compléments | Anciens réglages et droits gardés tant que Compléments n'est pas installé, retirés ensuite. |
 | Version de GLPI | La borne minimale du plugin est dans la série de GLPI de la branche. |
 | Libellés | Plus de coquilles connues. |
 
-Le calcul d'itinéraire et l'envoi du mail ne sont pas testés automatiquement : ils se vérifient sur le GLPI 12 de
+Le calcul d'itinéraire n'est pas testé automatiquement : il se vérifie sur le GLPI 12 de
 test (tickets fictifs MAIRIEEXEMPLE et CABINETDEMO) avant toute mise en production.
 
 ## Avant de pousser
 
 - `php -l` sur les fichiers touchés ;
-- fins de ligne : `inc/ticket.class.php` mélange CRLF et LF sur `GLPI_11`, plusieurs fichiers sont en CRLF ; modifier
-  ligne par ligne en gardant la fin de chacune, et contrôler avec `git ls-files --eol` ;
+- les fichiers sont en LF : contrôler avec `git ls-files --eol` ;
 - appliquer d'abord sur `GLPI_12`, puis sur `GLPI_11`.
 
 ## Publier une version

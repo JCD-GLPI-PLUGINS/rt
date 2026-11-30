@@ -1,7 +1,7 @@
 ---
 title: Questions fréquentes
 parent: Guide utilisateur
-nav_order: 4
+nav_order: 3
 ---
 
 # Questions fréquentes
@@ -24,12 +24,3 @@ L'administrateur n'a pas encore enregistré de clé OpenRouteService dans la con
 
 Le navigateur n'a pas donné votre position (refus, appareil sans localisation) : la fenêtre part alors de l'adresse
 par défaut. Autorisez la localisation pour ce site dans votre navigateur.
-
-## Le chronomètre est revenu à zéro.
-
-Il ne mesure que le temps passé sur la page en cours : il repart de zéro à chaque changement de page.
-
-## La création d'un demandeur échoue.
-
-Le message dit pourquoi : champ obligatoire vide, courriel mal écrit, compte `prénom.nom` déjà existant, ou droit
-*Ajout de demandeur* manquant.

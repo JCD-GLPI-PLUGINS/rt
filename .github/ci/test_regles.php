@@ -2,9 +2,11 @@
 /**
  * Règles du plugin RT vérifiées sur un vrai GLPI (base jetable de la CI, plugin installé et activé).
  *
- *  - création d'un demandeur : POST seulement (une adresse GET se déclenche d'un simple lien), droit « Ajout de
- *    demandeur » exigé en plus du droit de modifier les tickets, paramètres lus dans $_POST ;
- *  - l'appel de la fenêtre « Ajout d'un demandeur » part en POST, sans paramètre dans l'adresse ;
+ *  - périmètre : plus de bouton « + Ajouter » ni de chronomètre (passés dans Compléments), plus de style posé sur toute
+ *    la page ;
+ *  - Info entité : seulement sur la fiche d'un ticket ;
+ *  - temps de trajet : gardé quand la tâche est modifiée sans son formulaire (case « fait », planning…) ;
+ *  - anciens réglages et droits : gardés tant que Compléments n'est pas installé, retirés ensuite ;
  *  - la borne minimale de GLPI correspond à la série de la branche ;
  *  - libellés sans coquilles ;
  *  - itinéraire : départ par défaut lu dans l'entité racine, plus aucune adresse écrite en dur ;
@@ -28,23 +30,66 @@ $check = static function (string $label, bool $ok, string $detail = '') use (&$f
 };
 $plugin = "$glpi/plugins/rt";
 
-// --- Création d'un demandeur ----------------------------------------------------------------------------------
-$traitement = (string) file_get_contents("$plugin/front/traitement.php");
-$check('demandeur : méthode POST exigée', str_contains($traitement, "(\$_SERVER['REQUEST_METHOD'] ?? '') !== 'POST'")
-    && str_contains($traitement, 'http_response_code(405)'));
-$check('demandeur : droit « Ajout de demandeur » exigé', str_contains($traitement, "Session::haveRight('plugin_rt_add', CREATE)"));
-$check('demandeur : plus aucun paramètre lu dans $_GET', !str_contains($traitement, '$_GET['));
-$posPost = strpos($traitement, "!== 'POST'");
-$posWrite = strpos($traitement, '$user->add(');
-$check('demandeur : refus avant toute écriture', $posPost !== false && $posWrite !== false && $posPost < $posWrite);
-
+// --- Périmètre --------------------------------------------------------------------------------------------------
 $ticket = (string) file_get_contents("$plugin/inc/ticket.class.php");
-$check('fenêtre : plus d\'appel GET avec paramètres dans l\'adresse', !str_contains($ticket, 'traitement.php?lastname='));
-$check('fenêtre : deux appels POST vers traitement.php', substr_count($ticket, 'url: url + "/front/traitement.php",') === 2
-    && substr_count($ticket, 'type: "POST",') >= 2);
+$setup  = (string) file_get_contents("$plugin/setup.php");
+foreach (['inc/chrono.class.php', 'inc/mailqueue.class.php', 'front/traitement.php'] as $gone) {
+    $check("périmètre : $gone retiré", !file_exists("$plugin/$gone"));
+}
+$check('périmètre : plus de bouton ni de fenêtre de création', !str_contains($ticket, 'AddUser') && !str_contains($ticket, 'plugin_rt_add'));
+$check('périmètre : plus de chronomètre', !str_contains($setup, 'Chrono') && !str_contains($setup, 'pre_item_form'));
+$check('périmètre : plus de style posé sur toute la page', !str_contains($ticket, '.modal-dialog') && !str_contains($ticket, '.table td'));
+$fields = array_column(PluginRtProfile::getAllRights(true), 'field');
+$check('périmètre : droits du trajet seulement', $fields === ['plugin_rt_rt', 'plugin_rt_affichage'], implode(', ', $fields));
+
+// --- Info entité : seulement sur un ticket ------------------------------------------------------------------------
+ob_start();
+PluginRtTicket::postShowItemNewTaskRT(['item' => new Problem(), 'options' => []]);
+PluginRtTicket::postShowItemNewTaskRT(['item' => new Computer(), 'options' => []]);
+PluginRtTicket::postShowItemNewTaskRT(['options' => []]);
+$check('Info entité : rien hors d\'un ticket', ob_get_clean() === '');
+
+// --- Trajet gardé quand la tâche est modifiée sans son formulaire ---------------------------------------------------
+$_SESSION['glpiactiveprofile']['plugin_rt_rt'] = ALLSTANDARDRIGHT;
+$DB->insert('glpi_plugin_rt_tickets', ['tasks_id' => 999999, 'tickets_id' => 999999, 'routetime' => 30]);
+$task = new TicketTask();
+$task->fields = ['id' => 999999, 'tickets_id' => 999999];
+$stored = static fn(): int => (int) $DB->request(['FROM' => 'glpi_plugin_rt_tickets', 'WHERE' => ['tasks_id' => 999999]])->current()['routetime'];
+$task->input = ['id' => 999999, 'state' => 2];
+PluginRtTicket::updateroutetime($task);
+$check('trajet : gardé quand la tâche est seulement cochée', $stored() === 30, (string) $stored());
+$task->input = ['id' => 999999, 'routetime_quantity' => 3600];
+PluginRtTicket::updateroutetime($task);
+$check('trajet : modifié par le formulaire de la tâche', $stored() === 60, (string) $stored());
+$task->input = ['id' => 999999, 'routetime_quantity' => 0];
+PluginRtTicket::updateroutetime($task);
+$check('trajet : remis à zéro exprès', $stored() === 0, (string) $stored());
+$DB->delete('glpi_plugin_rt_tickets', ['tasks_id' => 999999]);
+
+// --- Anciens réglages et droits -----------------------------------------------------------------------------------
+global $DB;
+$DB->doQuery("ALTER TABLE `glpi_plugin_rt_configs` ADD `showtimer` TINYINT NOT NULL DEFAULT '1', ADD `gabarit` INT NOT NULL DEFAULT '0'");
+ProfileRight::addProfileRights(['plugin_rt_add']);
+$reinstall = static function (): void {
+    $migration = new Migration(PLUGIN_RT_VERSION);
+    ob_start();
+    PluginRtConfig::install($migration);
+    $migration->executeMigration();
+    ob_end_clean();
+};
+$columns = static fn(): array => array_column($DB->doQuery('SHOW COLUMNS FROM `glpi_plugin_rt_configs`')->fetch_all(MYSQLI_ASSOC), 'Field');
+Config::deleteConfigurationValues('plugin:complements', array_keys(Config::getConfigurationValues('plugin:complements')));
+$reinstall();
+$check('reprise : gardés sans Compléments', in_array('showtimer', $columns(), true)
+    && countElementsInTable('glpi_profilerights', ['name' => 'plugin_rt_add']) > 0);
+Config::setConfigurationValues('plugin:complements', ['chrono_active' => 1]);
+$reinstall();
+$check('reprise : retirés avec Compléments', array_intersect($columns(), ['showtimer', 'gabarit']) === []
+    && countElementsInTable('glpi_profilerights', ['name' => 'plugin_rt_add']) === 0);
+$check('reprise : réglages du trajet gardés', array_diff(['showtime', 'fromonglettrajet', 'ORS_API_KEY'], $columns()) === []);
+Config::deleteConfigurationValues('plugin:complements', ['chrono_active']);
 
 // --- Borne de GLPI ----------------------------------------------------------------------------------------------
-$setup = (string) file_get_contents("$plugin/setup.php");
 preg_match('/PLUGIN_RT_MIN_GLPI",\s*"(\d+)\./', $setup, $m);
 $major = (int) explode('.', GLPI_VERSION)[0];
 $check('setup : version minimale de GLPI dans la série de la branche', isset($m[1]) && (int) $m[1] === $major,
@@ -63,22 +108,21 @@ $check('itinéraire : départ lu dans l\'entité racine', str_contains($maps, '$
 $check('itinéraire : départ sans coordonnées géocodé', str_contains($maps, "await geocodeORS(ORIGIN.label)"));
 
 // --- Désinstallation (en dernier : le plugin est retiré) ---------------------------------------------------------
-global $DB;
 $rights = array_column(PluginRtProfile::getAllRights(true), 'field');
-ProfileRight::addProfileRights($rights); // comme après le premier changement de profil
+foreach ($rights as $right) { // comme après le premier changement de profil
+    if (countElementsInTable('glpi_profilerights', ['name' => $right]) === 0) {
+        ProfileRight::addProfileRights([$right]);
+    }
+}
 $check('avant désinstallation : droits présents', countElementsInTable('glpi_profilerights', ['name' => $rights]) > 0);
-$check('avant désinstallation : gabarit présent',
-    countElementsInTable('glpi_notificationtemplates', ['name' => 'RT Ajout Demandeur', 'comment' => 'Created by the plugin RT']) === 1);
-$templates_id = (int) ($DB->request(['SELECT' => 'id', 'FROM' => 'glpi_notificationtemplates',
-    'WHERE' => ['name' => 'RT Ajout Demandeur']])->current()['id'] ?? 0);
+// Gabarit laissé par une version d'avant la 1.6.5.
+$templates_id = (new NotificationTemplate())->add(['name' => 'RT Ajout Demandeur', 'itemtype' => 'Ticket', 'comment' => 'Created by the plugin RT']);
 $p = new Plugin();
 $p->getFromDBbyDir('rt');
 $p->uninstall($p->getID());
-$check('désinstallation : tables retirées', !$DB->tableExists('glpi_plugin_rt_configs') && !$DB->tableExists('glpi_plugin_rt_tickets'));
+$check('désinstallation : tables retirées', !$DB->tableExists('glpi_plugin_rt_configs', false) && !$DB->tableExists('glpi_plugin_rt_tickets', false));
 $check('désinstallation : droits retirés de tous les profils', countElementsInTable('glpi_profilerights', ['name' => $rights]) === 0);
-$check('désinstallation : gabarit retiré', countElementsInTable('glpi_notificationtemplates', ['name' => 'RT Ajout Demandeur']) === 0);
-$check('désinstallation : traductions du gabarit retirées',
-    countElementsInTable('glpi_notificationtemplatetranslations', ['notificationtemplates_id' => $templates_id]) === 0);
+$check('désinstallation : ancien gabarit retiré', countElementsInTable('glpi_notificationtemplates', ['id' => $templates_id]) === 0);
 
 echo $failures === 0 ? "\nToutes les règles sont respectées.\n" : "\n$failures règle(s) en échec.\n";
 exit($failures === 0 ? 0 : 1);

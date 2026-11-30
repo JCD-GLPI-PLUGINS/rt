@@ -1,6 +1,6 @@
 # Site de documentation RT — temps de trajet (GitHub Pages, dossier docs/ de la branche GLPI_11).
 title: Temps de trajet
-description: Documentation du plugin GLPI RT (temps de trajet des tâches, informations et itinéraire du client, chronomètre, création de demandeurs) — utilisateurs, administrateurs, développeurs
+description: Documentation du plugin GLPI RT (temps de trajet des tâches, informations et itinéraire du client) — utilisateurs, administrateurs, développeurs
 lang: fr
 remote_theme: just-the-docs/just-the-docs@v0.10.0
 plugins:
