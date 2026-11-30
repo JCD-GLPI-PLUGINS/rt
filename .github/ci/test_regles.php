@@ -6,6 +6,7 @@
  *    la page ;
  *  - Info entité : seulement sur la fiche d'un ticket ;
  *  - temps de trajet : gardé quand la tâche est modifiée sans son formulaire (case « fait », planning…) ;
+ *  - tâche supprimée : son trajet part avec elle ; Info entité et itinéraire réglables ;
  *  - anciens réglages et droits : gardés tant que Compléments n'est pas installé, retirés ensuite ;
  *  - la borne minimale de GLPI correspond à la série de la branche ;
  *  - libellés sans coquilles ;
@@ -65,6 +66,27 @@ $task->input = ['id' => 999999, 'routetime_quantity' => 0];
 PluginRtTicket::updateroutetime($task);
 $check('trajet : remis à zéro exprès', $stored() === 0, (string) $stored());
 $DB->delete('glpi_plugin_rt_tickets', ['tasks_id' => 999999]);
+
+// --- Trajet d'une tâche supprimée -----------------------------------------------------------------------------------
+$ci_ticket = (new Ticket())->add(['name' => 'RT CI', 'content' => 'CI', 'entities_id' => 0, '_auto_import' => true]);
+$ci_task = (new TicketTask())->add(['tickets_id' => $ci_ticket, 'content' => 'CI', 'state' => 1]);
+$ci_keep = (new TicketTask())->add(['tickets_id' => $ci_ticket, 'content' => 'CI 2', 'state' => 1]);
+foreach ([$ci_task, $ci_keep] as $ci_id) {
+    $DB->delete('glpi_plugin_rt_tickets', ['tasks_id' => $ci_id]);
+    $DB->insert('glpi_plugin_rt_tickets', ['tasks_id' => $ci_id, 'tickets_id' => $ci_ticket, 'routetime' => 15]);
+}
+PluginRtTicket::purgeRouteTime((static function (int $id): TicketTask { $t = new TicketTask(); $t->getFromDB($id); return $t; })((int) $ci_task));
+$check('tâche supprimée : son trajet part', countElementsInTable('glpi_plugin_rt_tickets', ['tasks_id' => $ci_task]) === 0);
+$check('tâche supprimée : les autres trajets restent', countElementsInTable('glpi_plugin_rt_tickets', ['tasks_id' => $ci_keep]) === 1);
+$check('tâche supprimée : crochet déclaré', str_contains($setup, "\$PLUGIN_HOOKS['item_purge']['rt']"));
+$DB->delete('glpi_plugin_rt_tickets', ['tickets_id' => $ci_ticket]);
+
+// --- Réglages d'Info entité -------------------------------------------------------------------------------------------
+$ci_config = new PluginRtConfig();
+$check('réglages : Info entité et itinéraire affichés par défaut', $ci_config->showInfo() && $ci_config->showRoute());
+$DB->update('glpi_plugin_rt_configs', ['showinfo' => 0], ['id' => 1]);
+$check('réglages : Info entité coupée', !(new PluginRtConfig())->showInfo());
+$DB->update('glpi_plugin_rt_configs', ['showinfo' => 1], ['id' => 1]);
 
 // --- Anciens réglages et droits -----------------------------------------------------------------------------------
 global $DB;

@@ -28,6 +28,8 @@ demandes de fusion, et à la demande (*workflow_dispatch*).
 | Périmètre | Plus de bouton *Ajouter*, de chronomètre, ni de leurs réglages, droits et fichiers ; plus de style posé sur toute la page. |
 | *Info entité* | Seulement sur la fiche d'un ticket. |
 | Temps de trajet | Gardé quand la tâche est modifiée sans son formulaire ; modifié et remis à zéro par le formulaire. |
+| Tâche supprimée | Son trajet part avec elle, les autres restent. |
+| Réglages d'*Info entité* | Affichée par défaut, coupée par le réglage. |
 | Reprise par Compléments | Anciens réglages et droits gardés tant que Compléments n'est pas installé, retirés ensuite. |
 | Version de GLPI | La borne minimale du plugin est dans la série de GLPI de la branche. |
 | Libellés | Plus de coquilles connues. |

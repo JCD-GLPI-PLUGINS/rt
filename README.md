@@ -13,19 +13,19 @@ RT (*Route Time*) est un plugin pour GLPI qui ajoute au ticket ce qui entoure un
 ## Ce que fait le plugin
 
 - **Temps de trajet** : saisi avec chaque tâche, compté à part du temps de travail, totalisé dans le ticket.
-- **Info entité** : description et adresse du client dans le ticket, lien vers ses autres tickets.
+- **Info entité** : description et adresse du client dans le ticket, lien vers ses autres tickets (réglable).
 - **Itinéraire** : calculé avec OpenRouteService depuis la position du technicien (à défaut, l'adresse de l'entité
   racine), puis Google Maps, Waze ou Plans.
 - **Rapports** : avec le plugin RP, le temps de trajet figure sur le rapport d'intervention.
 
-Le **chronomètre** et le bouton **Ajouter** un demandeur sont passés dans le plugin **Compléments** (RT 1.6.5 ne les contient plus).
+Le **chronomètre** et le bouton **Ajouter** un demandeur sont passés dans le plugin **Compléments** (depuis RT 1.6.5).
 
 ## Versions
 
 | GLPI | Branche | Version du plugin | Téléchargement |
 |---|---|---|---|
-| 12.0.x | `GLPI_12` | 1.6.5 | `rt-1.6.5_glpi12` |
-| 11.0 à 11.2 | `GLPI_11` | 1.6.5 | `rt-1.6.5_glpi11` |
+| 12.0.x | `GLPI_12` | 1.6.6 | `rt-1.6.6_glpi12` |
+| 11.0 à 11.2 | `GLPI_11` | 1.6.6 | `rt-1.6.6_glpi11` |
 | 10.0 à 10.2 | `GLPI_10` | 1.5.5 (figée) | `rt-1.5.5` |
 
 Prenez la version qui correspond à votre GLPI : une version prévue pour une série de GLPI ne s'installe pas sur une autre.

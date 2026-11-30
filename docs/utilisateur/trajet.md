@@ -17,7 +17,8 @@ nav_order: 1
 
 ![Le champ Temps de trajet d'une tâche](../images/tache_trajet.png)
 
-Pour corriger le temps de trajet, rouvrez la tâche et changez le champ. Cocher la tâche « fait » ne change pas son trajet. Le champ n'apparaît plus quand le ticket est
+Pour corriger le temps de trajet, rouvrez la tâche et changez le champ. Cocher la tâche « fait » ne change pas son trajet ; supprimer la tâche le
+retire. Le champ n'apparaît plus quand le ticket est
 résolu ou clos, ni dans les suivis et les solutions : un trajet se rattache toujours à une tâche.
 
 ## 2. L'onglet Temps de trajet

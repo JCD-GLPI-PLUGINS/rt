@@ -60,11 +60,37 @@ class PluginRtConfig extends CommonDBTM
          echo "</td>";
       echo "</tr>";
 
+      echo "<tr><th colspan='2'>" . __('Info entité', 'rt') . "</th></tr>";
+
       echo "<tr class='tab_bg_1'>";
+         echo "<td>" . __("Afficher Info entité dans le ticket (adresse du client, lien vers ses tickets).", "rt") . "</td><td>";
+            Dropdown::showYesNo('showinfo', (int)$config->showInfo(), -1);
+         echo "</td>";
+      echo "</tr>";
+
+      echo "<tr class='tab_bg_1 rt-needs-info'>";
+         echo "<td>" . __("Afficher l'itinéraire (icône de carte à côté de l'adresse).", "rt") . "</td><td>";
+            Dropdown::showYesNo('showroute', (int)$config->showRoute(), -1);
+         echo "</td>";
+      echo "</tr>";
+
+      echo "<tr class='tab_bg_1 rt-needs-route'>";
          echo "<td>" . __("Clé API OpenRouteService (itinéraires).", "rt") . "</td><td>";
             echo Html::input('ORS_API_KEY', ['value' => $config->ORS_API_KEY(), 'size' => 60]);// bouton configuration du bas de page line 1
          echo "</td>";
       echo "</tr>";
+
+      // Réglage sans effet (Info entité ou itinéraire coupé) : grisé, sa valeur est gardée.
+      echo Html::scriptBlock("$(function () {
+         const info = $('select[name=showinfo]');
+         const route = $('select[name=showroute]');
+         const paint = () => {
+            $('.rt-needs-info').css('opacity', info.val() === '1' ? '' : .45);
+            $('.rt-needs-route').css('opacity', info.val() === '1' && route.val() === '1' ? '' : .45);
+         };
+         info.add(route).on('change', paint);
+         paint();
+      });");
 
       echo "<tr class='tab_bg_1'>";
       echo "<td class='center' colspan='2'>";
@@ -83,6 +109,14 @@ class PluginRtConfig extends CommonDBTM
    function showTime()
    {
       return ($this->fields['showtime'] ? true : false);
+   }
+   function showInfo()
+   {
+      return (bool)($this->fields['showinfo'] ?? 1);
+   }
+   function showRoute()
+   {
+      return (bool)($this->fields['showroute'] ?? 1);
    }
    function ORS_API_KEY()
    {
@@ -131,6 +165,8 @@ class PluginRtConfig extends CommonDBTM
                   `id` int {$default_key_sign} NOT NULL auto_increment,
                   `fromonglettrajet` TINYINT NOT NULL DEFAULT '1',
                   `showtime` TINYINT NOT NULL DEFAULT '1',
+                  `showinfo` TINYINT NOT NULL DEFAULT '1',
+                  `showroute` TINYINT NOT NULL DEFAULT '1',
                   PRIMARY KEY (`id`)
          ) ENGINE=InnoDB DEFAULT CHARSET={$default_charset} COLLATE={$default_collation} ROW_FORMAT=DYNAMIC;";
          $DB->doQuery($query) or die($DB->error());
@@ -147,6 +183,8 @@ class PluginRtConfig extends CommonDBTM
          $fieldsToAdd = [
             'fromonglettrajet' => "TINYINT NOT NULL DEFAULT '1'",
             'showtime' => "TINYINT NOT NULL DEFAULT '1'",
+            'showinfo' => "TINYINT NOT NULL DEFAULT '1'",
+            'showroute' => "TINYINT NOT NULL DEFAULT '1'",
          ];
 
          foreach ($fieldsToAdd as $field => $definition) {

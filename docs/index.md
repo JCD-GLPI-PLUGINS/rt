@@ -40,8 +40,8 @@ Le **chronomètre** et le bouton **Ajouter** un demandeur, présents jusqu'à la
 
 | GLPI | Version du plugin | Branche |
 |---|---|---|
-| GLPI 11.0.x | 1.6.5 | `GLPI_11` |
-| GLPI 12.0.x | 1.6.5 | `GLPI_12` |
+| GLPI 11.0.x | 1.6.6 | `GLPI_11` |
+| GLPI 12.0.x | 1.6.6 | `GLPI_12` |
 
 Les écrans sont les mêmes dans les deux versions. Les captures de cette documentation viennent d'une instance de
 test : **toutes les données sont fictives** (clients, tickets, adresses, personnes).

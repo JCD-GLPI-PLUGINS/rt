@@ -16,7 +16,7 @@ nav_order: 2
 | | Créer | Le champ *Temps de trajet* dans le formulaire des tâches. |
 | | Mettre à jour | Changer un temps de trajet (tâche modifiée, action *Mettre à jour* de l'onglet). |
 | | Purger | Supprimer un temps de trajet (action *Supprimer définitivement*). |
-| **Affichage des infos sur les entités** | Lecture | *Info entité* dans le ticket : description et adresse du client, lien vers ses tickets, itinéraire. |
+| **Affichage des infos sur les entités** | Lecture | *Info entité* dans le ticket : description et adresse du client, lien vers ses tickets, itinéraire. Grisé quand *Info entité* est coupé dans la [configuration](configuration.md). |
 
 Le profil qui installe le plugin reçoit tous ces droits ; les autres profils n'en ont aucun tant que vous ne les
 ouvrez pas.

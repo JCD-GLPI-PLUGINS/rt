@@ -1,5 +1,5 @@
 <?php
-define('PLUGIN_RT_VERSION', '1.6.5'); // version du plugin
+define('PLUGIN_RT_VERSION', '1.6.6'); // version du plugin
 $_SESSION['PLUGIN_RT_VERSION'] = PLUGIN_RT_VERSION;
 
 // Minimal GLPI version,
@@ -34,6 +34,11 @@ function plugin_init_rt() { // fonction glpi d'initialisation du plugin
          'ITILSolution'   => ['PluginRtTicket', 'addroutetime'],
          'TicketTask'     => ['PluginRtTicket', 'addroutetime'],
       ];  // initialisation de la class addroutetime dans les tasks "suivi -> ITILFollowup | solution -> ITILSolution | tache -> TicketTask"
+
+      $PLUGIN_HOOKS['item_purge']['rt'] = [
+         'TicketTask'     => ['PluginRtTicket', 'purgeRouteTime'],
+         'Ticket'         => ['PluginRtTicket', 'purgeRouteTime'],
+      ]; // trajet retiré avec sa tâche (ou son ticket)
 
       $PLUGIN_HOOKS['pre_item_update']['rt'] = ['TicketTask' => 'plugin_rt_item_update']; // initialisation de la class
       $PLUGIN_HOOKS['post_show_item']['rt'] = ['PluginRtTicket', 'postShowItemNewTicketRT']; // initialisation de la class

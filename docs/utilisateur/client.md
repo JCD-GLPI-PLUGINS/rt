@@ -14,7 +14,8 @@ ticket), telles qu'elles sont saisies dans GLPI. Elle n'apparaît que sur les ti
 ![Info entité](../images/info_entite.png)
 
 - Le **texte** est un lien : il ouvre la liste des tickets de ce client, les plus récents en premier.
-- L'**icône de carte** à droite ouvre l'**itinéraire** jusqu'au client.
+- L'**icône de carte** à droite ouvre l'**itinéraire** jusqu'au client (si l'administrateur l'a laissée et si l'entité a une
+  adresse).
 
 ## L'itinéraire
 

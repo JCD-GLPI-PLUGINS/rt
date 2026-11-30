@@ -1,5 +1,15 @@
 # Journal des changements
 
+## 1.6.6 — 2026-11-30
+
+- **Réglages** : *Info entité* s'allume et se coupe, et l'*itinéraire* (icône de carte) à part. Affichés par défaut, comme
+  avant. *Info entité* coupée : la ligne de droit est grisée dans les profils, et gardée.
+- **Tâche supprimée** : son temps de trajet part avec elle ; il restait compté dans les totaux du ticket. Les lignes d'avant
+  cette version ne sont pas touchées.
+- L'icône de carte n'apparaît plus quand l'entité n'a pas d'adresse.
+
+Mise à jour : « Mettre à jour » puis « Activer » dans Configuration → Plugins (deux réglages ajoutés à la base).
+
 ## 1.6.5 — 2026-11-30
 
 RT ne s'occupe plus que du trajet : temps de trajet, récapitulatif, *Info entité* et itinéraire.

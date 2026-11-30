@@ -28,7 +28,8 @@ nav_order: 1
 | `post_item_form` | `PluginRtTicket::formroutetime` | Champ *Temps de trajet* d'une tâche ; section *Temps passé* du ticket. |
 | `item_add` | `PluginRtTicket::addroutetime` | Enregistre le trajet à l'ajout d'une tâche (suivi et solution passent aussi par là, sans champ). |
 | `pre_item_update` (`TicketTask`) | `plugin_rt_item_update` | Met à jour le trajet quand la tâche est modifiée **par son formulaire** (champ `routetime_quantity` envoyé) ; toute autre modification le laisse tel quel. |
-| `pre_show_item` | `PluginRtTicket::postShowItemNewTaskRT` | *Info entité* et bouton d'itinéraire, une fois par page, sur la fiche d'un **ticket** seulement : GLPI appelle ce crochet pour toutes les fiches et pour chaque ligne du fil. |
+| `item_purge` (`TicketTask`, `Ticket`) | `PluginRtTicket::purgeRouteTime` | Retire le trajet d'une tâche (ou d'un ticket) supprimée. |
+| `pre_show_item` | `PluginRtTicket::postShowItemNewTaskRT` | *Info entité* et bouton d'itinéraire, une fois par page, sur la fiche d'un **ticket** seulement, selon les réglages (`showinfo`, `showroute`) : GLPI appelle ce crochet pour toutes les fiches et pour chaque ligne du fil. |
 | `post_show_item` (tâche) | `PluginRtTicket::postShowItemNewTicketRT` | Badge du temps de trajet sur la tâche. |
 
 ## Saisir un trajet

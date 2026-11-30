@@ -38,7 +38,19 @@ class PluginRtProfile extends Profile {
       $profile = new Profile();
       $profile->getFromDB($profiles_id);
 
-      $rights = $this->getAllRights();
+      // Info entité coupée dans les réglages : sa ligne est grisée, hors du formulaire (une case en lecture seule enverrait 0
+      // et effacerait le droit).
+      $rt_config = new PluginRtConfig();
+      $rights    = [];
+      $inactive  = [];
+      foreach ($this->getAllRights() as $right) {
+         if ($right['field'] === 'plugin_rt_affichage' && !$rt_config->showInfo()) {
+            $right['label'] .= ' (désactivé dans les réglages)';
+            $inactive[] = $right;
+         } else {
+            $rights[] = $right;
+         }
+      }
       $profile->displayRightsChoiceMatrix($rights, ['canedit'       => $canedit,
                                                     'default_class' => 'tab_bg_2',
                                                     'title'         => __('General')]);
@@ -49,6 +61,11 @@ class PluginRtProfile extends Profile {
          echo Html::submit(_sx('button', 'Save'), ['name' => 'update', 'class' => 'btn btn-primary']);
          echo "</div>\n";
          Html::closeForm();
+      }
+      if ($inactive !== []) {
+         echo "<div style='opacity:.5'>";
+         $profile->displayRightsChoiceMatrix($inactive, ['canedit' => false, 'default_class' => 'tab_bg_2', 'title' => 'Désactivé']);
+         echo "</div>";
       }
       echo "</div>";
    }
