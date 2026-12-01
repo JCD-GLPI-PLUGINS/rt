@@ -31,7 +31,7 @@ onglet du ticket : « Temps de trajet ».
 
 | Branche | GLPI | Version | Particularités |
 |---|---|---|---|
-| `GLPI_11` | 11.0.x | 1.6.6 | Branche par défaut ; ce site est publié depuis son dossier `docs/`. Jeton CSRF ajouté par GLPI aux appels jQuery (`X-Glpi-Csrf-Token`). |
+| `GLPI_11` | 11.0.x | 1.6.6 | Branche par défaut du dépôt. Jeton CSRF ajouté par GLPI aux appels jQuery (`X-Glpi-Csrf-Token`). |
 | `GLPI_12` | 12.0.x | 1.6.6 | Propriétés typées ; pas de jeton CSRF (contrôle `Sec-Fetch-Site` / `Origin`) ; `Plugin::getWebDir()`, `Toolbox::addslashes_deep()`, `Html::display*Error()` remplacés ; pas d'`include` de `inc/includes.php`. |
 
 Toute correction se fait sur les **deux** branches.
