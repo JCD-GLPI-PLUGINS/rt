@@ -45,62 +45,16 @@ class PluginRtConfig extends CommonDBTM
       $config = new self();
       $config->getFromDB(1);
 
-      $config->showFormHeader(['colspan' => 4]);
-      echo "<tr style='display:none'><td colspan='4'>";
-      echo Html::hidden('plugin_rt_csrf_token', ['value' => Session::getNewCSRFToken(true)]);
-      echo "</td></tr>";
-      echo "<tr><th colspan='2'>" . __('Temps de trajet', 'rt') . "</th></tr>";
-
-      echo "<tr class='tab_bg_1'>";
-         echo "<td>" . __("Affichage du récapitulatif des durées dans le ticket.", "rt") . "</td><td>";
-            Dropdown::showYesNo('showtime', $config->showTime(), -1);
-         echo "</td>";
-      echo "</tr>";
-
-      echo "<tr class='tab_bg_1'>";
-         echo "<td>" . __("Affichage de l'onglet temps de trajet dans le ticket.", "rt") . "</td><td>";
-            Dropdown::showYesNo('fromonglettrajet', $config->fromOngletTrajet(), -1);
-         echo "</td>";
-      echo "</tr>";
-
-      echo "<tr><th colspan='2'>" . __('Info entité', 'rt') . "</th></tr>";
-
-      echo "<tr class='tab_bg_1'>";
-         echo "<td>" . __("Afficher Info entité dans le ticket (adresse du client, lien vers ses tickets).", "rt") . "</td><td>";
-            Dropdown::showYesNo('showinfo', (int)$config->showInfo(), -1);
-         echo "</td>";
-      echo "</tr>";
-
-      echo "<tr class='tab_bg_1 rt-needs-info'>";
-         echo "<td>" . __("Afficher l'itinéraire (icône de carte à côté de l'adresse).", "rt") . "</td><td>";
-            Dropdown::showYesNo('showroute', (int)$config->showRoute(), -1);
-         echo "</td>";
-      echo "</tr>";
-
-      echo "<tr class='tab_bg_1 rt-needs-route'>";
-         echo "<td>" . __("Clé API OpenRouteService (itinéraires).", "rt") . "</td><td>";
-            echo Html::input('ORS_API_KEY', ['value' => $config->ORS_API_KEY(), 'size' => 60]);// bouton configuration du bas de page line 1
-         echo "</td>";
-      echo "</tr>";
-
-      // Réglage sans effet (Info entité ou itinéraire coupé) : grisé, sa valeur est gardée.
-      echo Html::scriptBlock("$(function () {
-         const info = $('select[name=showinfo]');
-         const route = $('select[name=showroute]');
-         const paint = () => {
-            $('.rt-needs-info').css('opacity', info.val() === '1' ? '' : .45);
-            $('.rt-needs-route').css('opacity', info.val() === '1' && route.val() === '1' ? '' : .45);
-         };
-         info.add(route).on('change', paint);
-         paint();
-      });");
-
-      echo "<tr class='tab_bg_1'>";
-      echo "<td class='center' colspan='2'>";
-      echo "<input type='submit' class='submit' name='update' value=\"" . __('Save') . "\">";
-      echo "</td>";
-      echo "</tr>";
-      $config->showFormButtons(['candel' => false]);
+      \Glpi\Application\View\TemplateRenderer::getInstance()->display('@rt/config.html.twig', [
+         'action' => $config->getFormURL(),
+         'id' => $config->getID(),
+         'showtime' => $config->showTime(),
+         'fromonglettrajet' => $config->fromOngletTrajet(),
+         'showinfo' => $config->showInfo(),
+         'showroute' => $config->showRoute(),
+         'has_ors_key' => (string)$config->ORS_API_KEY() !== '',
+         'plugin_csrf_token' => Session::getNewCSRFToken(true),
+      ]);
       return false;
    }
 

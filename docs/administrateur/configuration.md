@@ -9,6 +9,8 @@ nav_order: 3
 **Où :** **Configuration → Plugins**, cliquez sur **Route Time** ; ou **Configuration → Générale**, onglet du
 plugin. Sur GLPI 12, la page est en *zone sensible* : GLPI redemande votre mot de passe.
 
+Les options sont réparties entre les cartes **Temps de trajet** et **Info entité**. Cliquez sur **Sauvegarder** en bas à droite. Une clé OpenRouteService déjà enregistrée est masquée.
+
 ![La configuration du plugin](../images/admin_config.png)
 
 ## Temps de trajet

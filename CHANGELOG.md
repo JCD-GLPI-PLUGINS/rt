@@ -1,5 +1,11 @@
 # Journal des changements
 
+## 1.6.7 — 2026-12-10
+
+Les options Temps de trajet, Itinéraire et Info entité utilisent les cartes et les champs natifs de GLPI. La clé OpenRouteService enregistrée reste masquée.
+
+Copier le dossier de la version prévue pour votre GLPI, puis choisir « Mettre à jour » et « Activer » dans **Configuration → Plugins**.
+
 ## 1.6.6 — 2026-11-30
 
 - **Réglages** : *Info entité* s'allume et se coupe, et l'*itinéraire* (icône de carte) à part. Affichés par défaut, comme
