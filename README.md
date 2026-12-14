@@ -1,8 +1,8 @@
 # Temps de trajet (RT)
 
-[![Documentation](https://img.shields.io/badge/documentation-en%20ligne-1f6feb?style=for-the-badge)](docs/index.md) ![GLPI](https://img.shields.io/badge/GLPI-10%20%7C%2011%20%7C%2012-0e8a16) ![Licence](https://img.shields.io/badge/licence-GPL%20v3%2B-6e7781)
+[![Documentation](https://img.shields.io/badge/documentation-en%20ligne-1f6feb?style=for-the-badge)](https://jcd-glpi-plugins.github.io/rt/) ![GLPI](https://img.shields.io/badge/GLPI-10%20%7C%2011%20%7C%2012-0e8a16) ![Licence](https://img.shields.io/badge/licence-GPL%20v3%2B-6e7781)
 
-> 📖 **Documentation complète : [lire la documentation](docs/index.md)**
+> 📖 **Documentation complète : [lire la documentation](https://jcd-glpi-plugins.github.io/rt/)**
 >
 > Guide utilisateur pas à pas, guide administrateur et documentation développeur, avec des captures.
 
@@ -42,13 +42,13 @@ La version pour GLPI 10 est figée : elle ne reçoit plus de correctifs. Seules 
 2. Décompressez-la dans le dossier `plugins` de GLPI : le dossier doit s'appeler `rt`.
 3. Dans GLPI, ouvrez **Configuration > Plugins**, cliquez sur **Installer**, puis sur **Activer**.
 
-Pour une mise à jour, les droits et les réglages, suivez le [guide administrateur](docs/administrateur/index.md).
+Pour une mise à jour, les droits et les réglages, suivez le [guide administrateur](https://jcd-glpi-plugins.github.io/rt/administrateur/).
 
 ## Documentation
 
-- [Guide utilisateur](docs/utilisateur/index.md) : saisir un temps de trajet, ouvrir l'itinéraire
-- [Guide administrateur](docs/administrateur/index.md) : installation, droits, clé OpenRouteService, dépannage
-- [Documentation développeur](docs/developpeur/index.md) : architecture, crochets GLPI, données, tests, différences entre GLPI 11 et GLPI 12
+- [Guide utilisateur](https://jcd-glpi-plugins.github.io/rt/utilisateur/) : saisir un temps de trajet, ouvrir l'itinéraire
+- [Guide administrateur](https://jcd-glpi-plugins.github.io/rt/administrateur/) : installation, droits, clé OpenRouteService, dépannage
+- [Documentation développeur](https://jcd-glpi-plugins.github.io/rt/developpeur/) : architecture, crochets GLPI, données, tests, différences entre GLPI 11 et GLPI 12
 - [Journal des modifications](CHANGELOG.md)
 
 ## Licence
