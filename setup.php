@@ -52,7 +52,7 @@ function plugin_version_rt() { // fonction version du plugin (verification et af
       'version'        => PLUGIN_RT_VERSION,
       'author'         => 'REINERT Joris',
       'license'        => 'GPLv3+',
-      'homepage'       => 'https://jcd-forgejo.francecentral.cloudapp.azure.com/GLPI_PLUGIN_JORIS/rt/src/branch/GLPI_12/docs/index.md',
+      'homepage'       => 'https://jcd-glpi-plugins.github.io/rt/',
       'requirements'   => [
          'glpi' => [
             'min' => PLUGIN_RT_MIN_GLPI,
